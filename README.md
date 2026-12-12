@@ -51,4 +51,8 @@ Hibernation defaults off. Opting in requires an existing root-owned, active and 
 podman run --rm -v "$PWD:/work:ro" registry.fedoraproject.org/fedora:45 /work/tests/fedora_container.sh
 ```
 
-The container checks bootstrap, the fail-closed full apply and idempotence of a scoped apply. On an SELinux host, bind-mount a disposable copy with `:ro,Z` so Podman does not relabel the working tree. The [rollout checklist](docs/OPEN_WORK.md) distinguishes these results from desktop VM and owner hardware checks.
+The container checks bootstrap, the fail-closed full apply and idempotence of a scoped apply. On an SELinux host, bind-mount a disposable copy with `:ro,Z` so Podman does not relabel the working tree.
+
+All 29 automated tests passed. On freshly installed GNOME, KDE Plasma and COSMIC VMs with SELinux enforcing, the resolved default scopes repeated with zero changes and preserved the desktop sessions, display managers and firewall. The VM checks covered both Firefox editions, both Flatpak apps, rootless Podman and the toolchains. Snapper recovery booted an older kernel and returned to the saved default in separate disposable boot tests.
+
+The pinned Synology Drive Client opened on GNOME. Two-way sync on the rebuilt laptop is the remaining package gate. Suspend, hibernation and resume, touchpad gestures, physical USB probes and authenticated vendor workflows still need owner verification. The [rollout notes](docs/OPEN_WORK.md) record test results and the Synology test procedure.
