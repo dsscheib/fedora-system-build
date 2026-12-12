@@ -1,0 +1,67 @@
+---
+- name: Install Fedora Snapper stack before other RPM transactions
+  ansible.builtin.dnf5:
+    name: "{{ fedora_parity.snapper_packages }}"
+    state: present
+    disablerepo: ['*']
+    enablerepo: [fedora, updates]
+    exclude: "{{ fedora_parity.excludes }}"
+  become: true
+  when: not ansible_check_mode and fedora_parity.snapper_packages | length > 0
+
+- name: Initialize Snapper on the mounted root without changing the subvolume layout
+  ansible.builtin.command:
+    # snapperd caches its configuration list. On a live system use its D-Bus
+    # API so the new config is immediately available for set-config and GUI use.
+    argv: "{{ ['snapper'] + ([] if fedora_systemd_booted else ['--no-dbus']) + ['--config', 'root', 'create-config', '/'] }}"
+    creates: /etc/snapper/configs/root
+  become: true
+  register: fedora_snapper_config
+
+- name: Protect snapshot history
+  ansible.builtin.file:
+    path: /.snapshots
+    state: directory
+    owner: root
+    group: root
+    mode: "0750"
+  become: true
+  when: not ansible_check_mode or '/.snapshots' is directory
+
+- name: Apply the baseline retention and target-user access to a new root config
+  ansible.builtin.command:
+    argv:
+      - snapper
+      - --config
+      - root
+      - set-config
+      - NUMBER_CLEANUP=yes
+      - NUMBER_MIN_AGE=1800
+      - NUMBER_LIMIT=10
+      - NUMBER_LIMIT_IMPORTANT=5
+      - TIMELINE_CREATE=no
+      - TIMELINE_CLEANUP=yes
+      - SYNC_ACL=yes
+      - "ALLOW_USERS={{ workstation_user }}"
+  become: true
+  changed_when: true
+  when: fedora_snapper_config.changed and fedora_systemd_booted and not ansible_check_mode
+
+- name: Configure paired DNF5 transaction snapshots
+  ansible.builtin.copy:
+    src: "{{ repo_root }}/resources/fedora-workstation.actions"
+    dest: /etc/dnf/libdnf5-plugins/actions.d/60-fedora-workstation.actions
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  when: not ansible_check_mode or '/etc/dnf/libdnf5-plugins/actions.d' is directory
+
+- name: Enable the Snapper cleanup timer on a live system
+  ansible.builtin.systemd_service:
+    name: snapper-cleanup.timer
+    enabled: true
+    state: started
+  become: true
+  when: fedora_systemd_booted and not ansible_check_mode
+  tags: systemd_live

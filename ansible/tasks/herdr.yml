@@ -1,0 +1,36 @@
+---
+- name: Locate the dotfiles-managed Herdr CLI
+  ansible.builtin.command:
+    argv: [which, herdr]
+  environment:
+    PATH: "{{ workstation_path }}"
+  register: fedora_herdr
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: Sync installed Herdr integrations and release-matched skills
+  when: fedora_herdr.rc == 0
+  block:
+    - name: Generate Herdr skill text
+      ansible.builtin.command:
+        argv: ["{{ fedora_herdr.stdout }}", --skill]
+      register: fedora_herdr_skill
+      changed_when: false
+      check_mode: false
+    - name: Ensure Herdr skill directories exist
+      ansible.builtin.file:
+        path: "{{ item }}/herdr"
+        state: directory
+        mode: "0755"
+      loop: "{{ herdr_skill_dirs }}"
+    - name: Install Herdr skills outside the repository
+      ansible.builtin.copy:
+        content: "{{ fedora_herdr_skill.stdout }}\n"
+        dest: "{{ item }}/herdr/SKILL.md"
+        mode: "0644"
+      loop: "{{ herdr_skill_dirs }}"
+      when: not ansible_check_mode or (item ~ '/herdr') is directory
+    - ansible.builtin.import_tasks: herdr_integrations.yml
+      vars:
+        herdr_bin: "{{ fedora_herdr.stdout }}"

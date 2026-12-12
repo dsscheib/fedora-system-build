@@ -1,0 +1,6 @@
+/ansible/group_vars/all/local.yml
+/.local-test/
+__pycache__/
+*.py[cod]
+/.cache/
+/.mise.local.toml

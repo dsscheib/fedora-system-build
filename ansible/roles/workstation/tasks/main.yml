@@ -1,0 +1,433 @@
+---
+- name: Ensure ~/.local/bin directory exists
+  ansible.builtin.file:
+    path: "{{ workstation_local_bin }}"
+    state: directory
+    mode: "0755"
+  tags:
+    - workstation
+
+- name: Converge Chezmoi dotfiles when initialized
+  tags:
+    - workstation
+    - chezmoi
+  block:
+    - name: Check whether chezmoi is installed
+      ansible.builtin.command:
+        argv:
+          - which
+          - chezmoi
+      environment:
+        PATH: "{{ workstation_path }}"
+      register: workstation_chezmoi_which
+      changed_when: false
+      check_mode: false
+      failed_when: false
+
+    - name: Check whether Chezmoi source repository is initialized
+      ansible.builtin.stat:
+        path: "{{ workstation_home }}/.local/share/chezmoi/.git"
+      register: workstation_chezmoi_repo_stat
+
+    # `mise upgrade` replaces its lockfiles. Save those changes into the dotfiles
+    # source instead of stopping on them below. Generated AI memories stay local.
+    - name: Capture Mise lockfiles changed on this machine
+      ansible.builtin.command:
+        argv: "{{ ['python3', repo_root ~ '/scripts/chezmoi_capture.py'] + (['--dry-run'] if ansible_check_mode else []) }}"
+      environment:
+        PATH: "{{ workstation_path }}"
+      register: workstation_chezmoi_capture
+      changed_when: workstation_chezmoi_capture.stdout is search('^(Captured|Would capture)', multiline=True)
+      check_mode: false
+      when:
+        - workstation_chezmoi_which.rc == 0
+        - workstation_chezmoi_repo_stat.stat.exists
+
+    - name: Report captured dotfiles
+      ansible.builtin.debug:
+        msg: "{{ workstation_chezmoi_capture.stdout_lines }}"
+      when:
+        - workstation_chezmoi_capture.stdout | default('') | length > 0
+
+    - name: Check Chezmoi pending drift
+      ansible.builtin.command:
+        argv:
+          - "{{ workstation_chezmoi_which.stdout | trim }}"
+          - status
+      environment:
+        PATH: "{{ workstation_path }}"
+      register: workstation_chezmoi_status
+      changed_when: false
+      check_mode: false
+      when:
+        - workstation_chezmoi_which.rc == 0
+        - workstation_chezmoi_repo_stat.stat.exists
+
+    # In check mode the capture above only previewed, so leave out the files it
+    # would have captured: apply captures them before this check.
+    - name: Find Chezmoi targets changed outside Chezmoi
+      ansible.builtin.command:
+        argv: "{{ ['python3', repo_root ~ '/scripts/chezmoi_conflicts.py'] + (['--skip-captured'] if ansible_check_mode else []) }}"
+        stdin: "{{ workstation_chezmoi_status.stdout }}"
+      environment:
+        PATH: "{{ workstation_path }}"
+      register: workstation_chezmoi_conflicts
+      changed_when: false
+      check_mode: false
+      when:
+        - workstation_chezmoi_which.rc == 0
+        - workstation_chezmoi_repo_stat.stat.exists
+        - (workstation_chezmoi_status.stdout | default('') | trim) | length > 0
+
+    - name: Describe Chezmoi targets changed outside Chezmoi
+      ansible.builtin.command:
+        argv:
+          - python3
+          - "{{ repo_root }}/scripts/chezmoi_conflicts.py"
+          - --explain
+        stdin: "{{ workstation_chezmoi_status.stdout }}"
+      environment:
+        PATH: "{{ workstation_path }}"
+      register: workstation_chezmoi_conflict_report
+      changed_when: false
+      when:
+        - not ansible_check_mode
+        - workstation_chezmoi_conflicts.stdout_lines | default([]) | length > 0
+
+    - name: Stop on Chezmoi targets changed outside Chezmoi
+      ansible.builtin.fail:
+        msg: "{{ workstation_chezmoi_conflict_report.stdout }}"
+      when:
+        - not ansible_check_mode
+        - workstation_chezmoi_conflicts.stdout_lines | default([]) | length > 0
+
+    - name: Report Chezmoi targets changed outside Chezmoi in check mode
+      ansible.builtin.debug:
+        msg: "Would stop: changed since Chezmoi last wrote them: {{ workstation_chezmoi_conflicts.stdout_lines | join(', ') }}"
+      when:
+        - ansible_check_mode
+        - workstation_chezmoi_conflicts.stdout_lines | default([]) | length > 0
+
+    - name: Apply Chezmoi dotfiles
+      ansible.builtin.command:
+        argv:
+          - "{{ workstation_chezmoi_which.stdout | trim }}"
+          - apply
+          - --no-tty
+      environment:
+        PATH: "{{ workstation_path }}"
+      changed_when: true
+      when:
+        - workstation_chezmoi_which.rc == 0
+        - workstation_chezmoi_repo_stat.stat.exists
+        - (workstation_chezmoi_status.stdout | default('') | trim) | length > 0
+        - not ansible_check_mode
+
+    - name: Report Chezmoi dotfile drift in check mode
+      ansible.builtin.debug:
+        msg: "Would apply pending Chezmoi dotfile changes"
+      changed_when: true
+      when:
+        - ansible_check_mode
+        - workstation_chezmoi_which.rc == 0
+        - workstation_chezmoi_repo_stat.stat.exists
+        - (workstation_chezmoi_status.stdout | default('') | trim) | length > 0
+
+- name: Converge global Mise tools when config.toml is present
+  tags:
+    - workstation
+    - mise
+  block:
+    - name: Check whether mise is installed
+      ansible.builtin.command:
+        argv:
+          - which
+          - mise
+      environment:
+        PATH: "{{ workstation_local_bin }}:{{ workstation_system_path }}"
+      register: workstation_mise_which
+      changed_when: false
+      check_mode: false
+      failed_when: false
+
+    - name: Check whether global Mise config.toml exists
+      ansible.builtin.stat:
+        path: "{{ workstation_home }}/.config/mise/config.toml"
+      register: workstation_mise_config_stat
+
+    - name: Check missing global Mise tools
+      ansible.builtin.command:
+        argv:
+          - "{{ workstation_mise_which.stdout | trim }}"
+          - ls
+          - --missing
+        # From home, so only the global (dotfiles) config counts, not a mise.toml
+        # or .node-version in the folder apply was started from.
+        chdir: "{{ workstation_home }}"
+      environment:
+        PATH: "{{ workstation_path }}"
+      register: workstation_mise_missing
+      changed_when: false
+      check_mode: false
+      when:
+        - workstation_mise_which.rc == 0
+        - workstation_mise_config_stat.stat.exists
+
+    - name: Install missing global Mise tools
+      ansible.builtin.command:
+        argv:
+          - "{{ workstation_mise_which.stdout | trim }}"
+          - install
+          - --yes
+        # From home, so only the global (dotfiles) config counts, not a mise.toml
+        # or .node-version in the folder apply was started from.
+        chdir: "{{ workstation_home }}"
+      environment:
+        PATH: "{{ workstation_path }}"
+      changed_when: true
+      when:
+        - workstation_mise_which.rc == 0
+        - workstation_mise_config_stat.stat.exists
+        - (workstation_mise_missing.stdout | default('') | trim) | length > 0
+        - not ansible_check_mode
+
+    - name: Report missing global Mise tools in check mode
+      ansible.builtin.debug:
+        msg: "Would install missing global Mise tools"
+      changed_when: true
+      when:
+        - ansible_check_mode
+        - workstation_mise_which.rc == 0
+        - workstation_mise_config_stat.stat.exists
+        - (workstation_mise_missing.stdout | default('') | trim) | length > 0
+
+- name: Configure Neovim Python provider and AstroNvim repository
+  tags:
+    - workstation
+    - neovim
+  block:
+    - name: Check whether uv is available for Neovim Python provider
+      ansible.builtin.command:
+        argv:
+          - which
+          - uv
+      environment:
+        PATH: "{{ workstation_path }}"
+      register: workstation_uv_which
+      changed_when: false
+      check_mode: false
+      failed_when: false
+
+    - name: Warn when uv is unavailable for Neovim Python provider
+      ansible.builtin.debug:
+        msg: "WARNING: uv is unavailable; skipping Neovim pynvim virtual environment setup."
+      when: workstation_uv_which.rc != 0
+
+    - name: Check Neovim Python provider venv
+      ansible.builtin.stat:
+        path: "{{ workstation_home }}/.local/share/nvim-python/bin/python"
+        # Follow the link: after a Python upgrade bin/python can point at nothing,
+        # and that venv must be rebuilt, not reused.
+        follow: true
+      register: workstation_nvim_venv_stat
+      when: workstation_uv_which.rc == 0
+
+    - name: Check installed pynvim version
+      ansible.builtin.command:
+        argv:
+          - "{{ workstation_uv_which.stdout | trim }}"
+          - pip
+          - show
+          - --python
+          - "{{ workstation_home }}/.local/share/nvim-python/bin/python"
+          - pynvim
+      environment:
+        PATH: "{{ workstation_path }}"
+      register: workstation_pynvim_show
+      changed_when: false
+      check_mode: false
+      failed_when: false
+      when:
+        - workstation_uv_which.rc == 0
+        - workstation_nvim_venv_stat.stat.exists
+
+    - name: Report pynvim venv drift in check mode
+      ansible.builtin.debug:
+        msg: "Would create or update Neovim pynvim venv to {{ pynvim_version }}"
+      changed_when: true
+      when:
+        - ansible_check_mode
+        - workstation_uv_which.rc == 0
+        - >-
+          not workstation_nvim_venv_stat.stat.exists
+          or (workstation_pynvim_show.rc | default(1)) != 0
+          or ('Version: ' ~ pynvim_version) not in (workstation_pynvim_show.stdout_lines | default([]))
+
+    - name: Set up Neovim pynvim virtual environment
+      when:
+        - workstation_uv_which.rc == 0
+        - not ansible_check_mode
+      block:
+        - name: Create Neovim Python provider venv
+          ansible.builtin.command:
+            argv:
+              - "{{ workstation_uv_which.stdout | trim }}"
+              - venv
+              - --clear
+              - --python
+              - /usr/bin/python3
+              - "{{ workstation_home }}/.local/share/nvim-python"
+          environment:
+            PATH: "{{ workstation_path }}"
+          changed_when: true
+          when: not workstation_nvim_venv_stat.stat.exists
+
+        - name: Install pinned pynvim into Neovim provider venv
+          ansible.builtin.command:
+            argv:
+              - "{{ workstation_uv_which.stdout | trim }}"
+              - pip
+              - install
+              - --python
+              - "{{ workstation_home }}/.local/share/nvim-python/bin/python"
+              - "pynvim=={{ pynvim_version }}"
+          environment:
+            PATH: "{{ workstation_path }}"
+          changed_when: true
+          when: >-
+            not workstation_nvim_venv_stat.stat.exists
+            or (workstation_pynvim_show.rc | default(1)) != 0
+            or ('Version: ' ~ pynvim_version) not in (workstation_pynvim_show.stdout_lines | default([]))
+
+    - name: Sync Neovim configuration repository with lazy-lock merge
+      when: nvim_config_repo | length > 0
+      block:
+        - name: Run merge_lazy_lock.py sync-repo
+          ansible.builtin.command:
+            argv: >-
+              {{
+                [
+                  'python3',
+                  repo_root ~ '/scripts/merge_lazy_lock.py',
+                  'sync-repo',
+                  '--repo', nvim_config_repo,
+                  '--dest', workstation_home ~ '/.config/nvim',
+                ]
+                + (['--ref', nvim_config_ref] if (nvim_config_ref | length > 0) else [])
+                + (['--check'] if ansible_check_mode else [])
+              }}
+          register: workstation_nvim_sync_cmd
+          check_mode: false
+          changed_when: workstation_nvim_sync_cmd.rc == 0 and ((workstation_nvim_sync_cmd.stdout | from_json).changed | bool)
+
+        - name: Parse Neovim sync metadata
+          ansible.builtin.set_fact:
+            workstation_nvim_sync_result: "{{ workstation_nvim_sync_cmd.stdout | from_json }}"
+
+        - name: Check whether Lazy.nvim plugin manager is bootstrapped
+          ansible.builtin.stat:
+            path: "{{ workstation_home }}/.local/share/nvim/lazy/lazy.nvim"
+          register: workstation_nvim_lazy_stat
+
+        # Lazy.nvim installs what lazy-lock.json pins only when told to restore. Remember
+        # the lockfile of the last restore that worked: any other lockfile (a clean
+        # upstream change, or a restore that failed last time) is restored again.
+        - name: Checksum the Neovim plugin lockfile
+          ansible.builtin.stat:
+            path: "{{ workstation_home }}/.config/nvim/lazy-lock.json"
+            checksum_algorithm: sha256
+          register: workstation_nvim_lock_stat
+
+        - name: Read the lockfile checksum of the last successful plugin restore
+          ansible.builtin.slurp:
+            src: "{{ workstation_nvim_restored_file }}"
+          register: workstation_nvim_restored
+          failed_when: false
+
+        - name: Decide whether Neovim plugins need restoring
+          ansible.builtin.set_fact:
+            workstation_nvim_restore_needed: >-
+              {{ (workstation_nvim_lock_stat.stat.exists | default(false))
+                 and (workstation_nvim_restored.content | default('') | b64decode | trim)
+                     != (workstation_nvim_lock_stat.stat.checksum | default('')) }}
+
+        - name: Check whether Neovim is installed for the restore preview
+          ansible.builtin.command:
+            argv:
+              - which
+              - nvim
+          environment:
+            PATH: "{{ workstation_path }}"
+          register: workstation_nvim_preview_which
+          changed_when: false
+          failed_when: false
+          check_mode: false
+          when: ansible_check_mode
+
+        - name: Report Neovim plugins that would be restored in check mode
+          ansible.builtin.debug:
+            msg: Would restore Neovim plugins to lazy-lock.json
+          changed_when: true
+          when:
+            - ansible_check_mode
+            # Apply restores only with nvim installed (nvim_post_sync.yml).
+            - workstation_nvim_preview_which.rc == 0
+            # The same conditions apply uses below.
+            - >-
+              (workstation_nvim_sync_result.changed | default(false)) | bool
+              or not workstation_nvim_lazy_stat.stat.exists
+              or workstation_nvim_restore_needed | bool
+
+        - name: Initialize or restore Neovim plugins when synced, unbootstrapped or not yet restored
+          ansible.builtin.include_tasks: nvim_post_sync.yml
+          when:
+            - not ansible_check_mode
+            - >-
+              (workstation_nvim_sync_result.changed | default(false)) | bool
+              or not workstation_nvim_lazy_stat.stat.exists
+              or workstation_nvim_restore_needed | bool
+
+- name: Configure Tmux Plugin Manager (TPM)
+  tags:
+    - workstation
+    - tmux
+  block:
+    - name: Ensure TPM plugins directory exists
+      ansible.builtin.file:
+        path: "{{ workstation_home }}/.local/share/tmux/plugins"
+        state: directory
+        mode: "0755"
+
+    - name: Clone pinned Tmux Plugin Manager repository
+      ansible.builtin.git:
+        repo: https://github.com/tmux-plugins/tpm
+        dest: "{{ workstation_home }}/.local/share/tmux/plugins/tpm"
+        version: "{{ tpm_commit }}"
+        force: false
+        # TPM's only submodule, lib/tmux-test, is its own test harness. Cloning it
+        # is one more GitHub fetch that can fail the install (#64).
+        recursive: false
+
+    - name: Check declared tmux plugins missing from plugin directory
+      ansible.builtin.command:
+        argv:
+          - python3
+          - "{{ repo_root }}/scripts/tmux_missing_plugins.py"
+          - "{{ workstation_home }}"
+      register: workstation_tpm_missing_plugins
+      check_mode: false
+      changed_when: false
+
+    - name: Install missing tmux plugins via TPM
+      ansible.builtin.include_tasks: tpm_install.yml
+      when:
+        - not ansible_check_mode
+        - (workstation_tpm_missing_plugins.stdout | trim) | length > 0
+
+    - name: Report missing tmux plugins in check mode
+      ansible.builtin.debug:
+        msg: "Would install missing tmux plugins: {{ workstation_tpm_missing_plugins.stdout | trim }}"
+      changed_when: true
+      when:
+        - ansible_check_mode
+        - (workstation_tpm_missing_plugins.stdout | trim) | length > 0

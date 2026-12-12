@@ -1,0 +1,67 @@
+---
+- name: Validate the selected STM32 installer names
+  ansible.builtin.assert:
+    that:
+      - stm32_tools is sequence and stm32_tools is not string and stm32_tools is not mapping
+      - stm32_tools | length > 0
+      - stm32_tools | difference(['cubeide', 'cubemx', 'cubeprog', 'sw4stm32']) | length == 0
+    fail_msg: Select at least one of cubeide, cubemx, cubeprog, or sw4stm32 in stm32_tools.
+
+- name: Check local availability of requested STMicroelectronics archives
+  ansible.builtin.command:
+    chdir: "{{ repo_root }}"
+    argv: >-
+      {{
+        [
+          'bash',
+          '-c',
+          'set -euo pipefail; SCRIPT_DIR="$1"; source "$1/common.sh"; archive=$(find_archive "" "${@:2}"); verify_installer "$archive"; printf "%s\n" "$archive"',
+          '--',
+          repo_root,
+        ] + item.patterns
+      }}
+  loop:
+    - key: cubeide
+      script: install_stm32_cube_ide.sh
+      patterns:
+        - "stm32cubeide_*.sh.zip"
+        - "stm32cubeide_*.zip"
+    - key: cubemx
+      script: install_stm32_cube_mx.sh
+      patterns:
+        - "SetupSTM32CubeMX-*.zip"
+        - "en.stm32cubemx-*.zip"
+    - key: cubeprog
+      script: install_stm32_cube_prog.sh
+      patterns:
+        - "SetupSTM32CubeProgrammer_*.zip"
+        - "SetupSTM32CubeProgrammer-*.zip"
+    - key: sw4stm32
+      script: install_sw4stm32.sh
+      patterns:
+        - install_sw4stm32_linux_64bits.run
+        - "sw4stm32_*.run"
+  register: stm32_archive_probes
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  when: item.key in stm32_tools
+
+- name: Report all requested STM32 assets that are missing or fail validation
+  ansible.builtin.debug:
+    msg: "{{ item.item.key }} — {{ item.stderr }}"
+  loop: "{{ stm32_archive_probes.results }}"
+  loop_control:
+    label: "{{ item.item.key }}"
+  when: not (item.skipped | default(false)) and item.rc != 0
+
+- name: Determine whether every selected STM32 asset is available
+  ansible.builtin.set_fact:
+    stm32_assets_ready: >-
+      {{ stm32_archive_probes.results | selectattr('item.key', 'in', stm32_tools) | selectattr('rc', 'ne', 0) | list | length == 0 }}
+
+- name: Block opted-in STM32 apply before changing anything if assets are unresolved
+  ansible.builtin.assert:
+    that: stm32_assets_ready
+    fail_msg: Supply the reviewed local STM32 installer archives before applying this tag.
+  when: not ansible_check_mode

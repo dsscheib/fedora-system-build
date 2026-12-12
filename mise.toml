@@ -1,0 +1,44 @@
+# The machine's runtimes and tools are pinned in the user's private dotfiles.
+[tasks.bootstrap]
+description = "Install Fedora bootstrap tooling"
+run = "bash ./bootstrap.sh"
+
+[tasks.plan]
+description = "Report parity blockers and preview Ansible changes"
+run = "bash ./scripts/ansible_run.sh plan"
+
+[tasks.apply]
+description = "Converge the full workstation when required parity mappings are resolved"
+run = "bash ./scripts/ansible_run.sh apply"
+
+[tasks.role]
+description = "Run selected tags; add --check to preview"
+run = "bash ./scripts/ansible_run.sh role"
+
+[tasks.auth]
+description = "Interactive GitHub, Chezmoi, Google Drive and Herdr setup"
+run = "bash ./scripts/auth.sh"
+
+[tasks.update]
+description = "Update installed RPMs and per-user Flatpaks; refresh Firefox Developer Edition"
+run = "bash ./scripts/update.sh"
+
+[tasks.doctor]
+description = "Inspect the host and parity status without changing installed software"
+run = "/usr/bin/python3 ./scripts/doctor.py"
+
+[tasks.pins]
+description = "Check versions of pinned upstream artifacts and tools"
+run = "/usr/bin/python3 ./scripts/check_pins.py"
+
+[tasks.inventory]
+description = "List all Pop!_OS acceptance checklist items and their Fedora providers"
+run = "/usr/bin/python3 ./scripts/parity.py inventory"
+
+[tasks.lint]
+description = "Check Ansible syntax"
+run = "bash ./scripts/ansible_run.sh lint"
+
+[tasks.check]
+description = "Run repository static checks and unit tests"
+run = "bash ./scripts/check.sh"

@@ -1,0 +1,87 @@
+- name: Check whether uv is available for kicad-python venv
+  ansible.builtin.command:
+    argv:
+      - which
+      - uv
+  environment:
+    PATH: "{{ workstation_path }}"
+  register: desktop_apps_uv_which
+  changed_when: false
+  check_mode: false
+  failed_when: false
+
+- name: Warn when uv is unavailable for kicad-python venv
+  ansible.builtin.debug:
+    msg: "WARNING: uv is unavailable; skipping kicad-python virtual environment setup."
+  when: desktop_apps_uv_which.rc != 0
+
+- name: Check kicad-python venv python executable
+  ansible.builtin.stat:
+    path: "{{ desktop_apps_kicad_venv }}/bin/python"
+    # A broken interpreter symlink needs repair before the venv can be used.
+    follow: true
+  register: desktop_apps_kicad_venv_stat
+  when: desktop_apps_uv_which.rc == 0
+
+- name: Check installed kicad-python package version
+  ansible.builtin.command:
+    argv:
+      - "{{ desktop_apps_uv_which.stdout | trim }}"
+      - pip
+      - show
+      - --python
+      - "{{ desktop_apps_kicad_venv }}/bin/python"
+      - kicad-python
+  register: desktop_apps_kicad_py_show
+  changed_when: false
+  check_mode: false
+  failed_when: false
+  when:
+    - desktop_apps_uv_which.rc == 0
+    - desktop_apps_kicad_venv_stat.stat.exists
+
+- name: Report kicad-python venv drift in check mode
+  ansible.builtin.debug:
+    msg: "Would create or update kicad-python venv to {{ kicad_python_version }}"
+  changed_when: true
+  when:
+    - ansible_check_mode
+    - desktop_apps_uv_which.rc == 0
+    - >-
+      not desktop_apps_kicad_venv_stat.stat.exists
+      or (desktop_apps_kicad_py_show.rc | default(1)) != 0
+      or ('Version: ' ~ kicad_python_version) not in (desktop_apps_kicad_py_show.stdout_lines | default([]))
+
+- name: Set up kicad-python virtual environment
+  when:
+    - desktop_apps_uv_which.rc == 0
+    - not ansible_check_mode
+  block:
+    - name: Create kicad-python virtual environment
+      ansible.builtin.command:
+        argv:
+          - "{{ desktop_apps_uv_which.stdout | trim }}"
+          - venv
+          - --allow-existing
+          # pynng and zstandard publish wheels for this Fedora interpreter.
+          - --python
+          - /usr/bin/python3.14
+          - "{{ desktop_apps_kicad_venv }}"
+      changed_when: true
+      when: not desktop_apps_kicad_venv_stat.stat.exists
+
+    - name: Install pinned kicad-python package
+      ansible.builtin.command:
+        argv:
+          - "{{ desktop_apps_uv_which.stdout | trim }}"
+          - pip
+          - install
+          - --python
+          - "{{ desktop_apps_kicad_venv }}/bin/python"
+          - "kicad-python=={{ kicad_python_version }}"
+      changed_when: true
+      when: >-
+        not desktop_apps_kicad_venv_stat.stat.exists
+        or (desktop_apps_kicad_py_show.rc | default(1)) != 0
+        or ('Version: ' ~ kicad_python_version) not in (desktop_apps_kicad_py_show.stdout_lines | default([]))
+

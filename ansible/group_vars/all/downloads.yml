@@ -1,0 +1,65 @@
+---
+# Pinned vendor/GUI downloads and RPM repository signing keys managed by Ansible.
+# CLI tools and runtimes (go, node, rust, uv, neovim, starship, bottom, fastfetch,
+# rclone, herdr, etc.) are pinned via Mise lockfile in Chezmoi dotfiles.
+
+pinned_downloads:
+  font:
+    version: "v3.5.1"
+    url: "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/JetBrainsMono.zip"
+    sha256: "fab782a66f7d3019da64f6572db9fc5d3a4bcb19f9fa13e2d8a62e3693d6396e"
+  appimagelauncher:
+    version: "v3.0.0-beta-3"
+    rpm_evr_arch: "0-3.0.0_beta_2_gha287~96cb937-1.x86_64"
+    url: "https://github.com/TheAssassin/AppImageLauncher/releases/download/v3.0.0-beta-3/appimagelauncher_3.0.0-beta-2-gha287.96cb937_x86_64.rpm"
+    sha256: "39e140626c72eba87e73851ac3fa5bbc0b43a2a87c3faf2daf1a4f61eea4f205"
+  saleae:
+    version: "2.4.50"
+    url: "https://downloads2.saleae.com/logic2/Logic-2.4.50-linux-x64.AppImage"
+    sha256: "10d0ac09e2f245b1190072d922bb90dce6732824859970ab459ac99cc5dffbb6"
+  synology:
+    version: "4.2.1-20062"
+    deb_version: "8.2.1-20062"
+    url: "https://global.synologydownload.com/download/Utility/SynologyDriveClient/4.2.1-20062/Ubuntu/Installer/synology-drive-client-20062.x86_64.deb"
+    sha256: "e0b53bd8e2e666fbf080739ba2f6b93586ac7087f5de4b91bc013e8a2dfc40f5"
+  hyper_backup_explorer:
+    version: "3.0.1-0156"
+    url: "https://global.synologydownload.com/download/Utility/HyperBackupExplorer/3.0.1-0156/Linux/x86_64/HyperBackupExplorer-3.0.1-0156-linux.tar.bz2"
+    sha256: "5a36e4bc9ca31cb8737be63059f9506a17349c19546a4ff42fd17cc6f0a2e088"
+  antigravity_cli:
+    version: "1.5.21"
+    url: "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.21-6662629461196800/linux-x64/cli_linux_x64.tar.gz"
+    sha256: "45c992ac7a08475fe895a4fc7cbb865f62d8454027f2f5174a5902c4621b426b"
+  arduino_ide:
+    version: "2.3.11"
+    url: "https://github.com/arduino/arduino-ide/releases/download/2.3.11/arduino-ide_2.3.11_Linux_64bit.zip"
+    sha256: "1e009f3c720092e6fae4e71809e0b755058e8c5d59eac7548b288d4f42b5e9b1"
+  cosmic_swipe:
+    version: "v0.2.0"
+    url: "https://github.com/dsscheib/cosmic-swipe/releases/download/v0.2.0/cosmic-swipe-v0.2.0-x86_64-linux.tar.gz"
+    sha256: "d1634727d2de5ccde01a7f3796c8ede838e061ec03fb9a949a5cbcb086b89eef"
+  vscode_key:
+    version: "2026-10-13"
+    url: "https://packages.microsoft.com/keys/microsoft.asc"
+    sha256: "2fa9c05d591a1582a9aba276272478c262e95ad00acf60eaee1644d93941e3c6"
+  claude_code_key:
+    version: "2026-10-14"
+    url: "https://downloads.claude.ai/keys/claude-code.asc"
+    sha256: "bd70a5e4a268002704024ceba7f8446024114e94f3f0bdd11c23a9e592be81c6"
+  google_chrome_key:
+    version: "2026-10-31"
+    url: "https://dl.google.com/linux/linux_signing_key.pub"
+    sha256: "54dea5f6c2a26091578cf52a999cebc6b64df478d37ad4dce96376b711e3b27c"
+  dropbox_key:
+    version: "2010-02-11"
+    url: "https://linux.dropbox.com/fedora/rpm-public-key.asc"
+    sha256: "510908a67b5d233d3173be502847b2ca08d49c568cc07029ae3d42fa2d4b9b9a"
+    fingerprint: "1C61A2656FB57B7E4DE0F4C1FC918B335044912E"
+  dropbox_daemon:
+    version: "282.4.9012"
+    url: "https://edge.dropboxstatic.com/dbx-releng/client/dropbox-lnx.x86_64-282.4.9012.tar.gz"
+    sha256: "85caa447ea522d078547600497401d5882143c12659af202a1bd5d0dea6478dd"
+  dropbox_fedora:
+    version: "2026.09.28-1.fc44"
+    url: "https://linux.dropbox.com/fedora/45/x86_64/nautilus-dropbox-2026.09.28-1.fc44.x86_64.rpm"
+    sha256: "72e1adc076d72d02ede9b0691d5451a6ac38bb96abc92c9a4b62d8c786268aed"

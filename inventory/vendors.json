@@ -1,0 +1,22 @@
+{
+  "google-chrome": {
+    "url": "https://dl.google.com/linux/chrome/rpm/stable/x86_64",
+    "packages": ["google-chrome-stable"],
+    "pin": "google_chrome_key"
+  },
+  "vscode": {
+    "url": "https://packages.microsoft.com/yumrepos/vscode",
+    "packages": ["code"],
+    "pin": "vscode_key"
+  },
+  "claude-code": {
+    "url": "https://downloads.claude.ai/claude-code/rpm/stable",
+    "packages": ["claude-code"],
+    "pin": "claude_code_key"
+  },
+  "dropbox": {
+    "url": "https://linux.dropbox.com/fedora/$releasever/",
+    "packages": ["nautilus-dropbox"],
+    "pin": "dropbox_key"
+  }
+}

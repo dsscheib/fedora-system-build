@@ -1,0 +1,43 @@
+---
+- name: Preview selected RPMs (the solver already ran without a transaction)
+  ansible.builtin.debug:
+    var: fedora_parity.packages
+  when: ansible_check_mode
+
+- name: Configure selected signed vendor sources
+  ansible.builtin.include_tasks: vendor_repo.yml
+  loop: "{{ fedora_parity.vendors }}"
+  loop_control:
+    loop_var: vendor_id
+  vars:
+    vendor: "{{ fedora_vendors[vendor_id] }}"
+    vendor_key: "{{ pinned_downloads[vendor.pin] }}"
+    vendor_key_path: "/etc/pki/rpm-gpg/RPM-GPG-KEY-workstation-{{ vendor_id }}"
+  when: not ansible_check_mode
+
+- name: Install only scoped RPMs from their intended repositories
+  ansible.builtin.dnf5:
+    name: "{{ item.value }}"
+    state: present
+    update_cache: true
+    disablerepo: ['*']
+    enablerepo: "{{ fedora_parity.fedora_repos if item.key == 'fedora' else ['fedora', 'updates', item.key] }}"
+    exclude: "{{ fedora_parity.excludes }}"
+  loop: "{{ fedora_parity.packages | dict2items }}"
+  become: true
+  when: not ansible_check_mode
+
+- name: Recheck vendor sources after any vendor RPM maintainer scripts ran
+  ansible.builtin.include_tasks: vendor_repo.yml
+  loop: "{{ fedora_parity.vendors }}"
+  loop_control:
+    loop_var: vendor_id
+  vars:
+    vendor: "{{ fedora_vendors[vendor_id] }}"
+    vendor_key: "{{ pinned_downloads[vendor.pin] }}"
+    vendor_key_path: "/etc/pki/rpm-gpg/RPM-GPG-KEY-workstation-{{ vendor_id }}"
+  when: not ansible_check_mode
+
+- name: Converge local compatibility RPMs in the selected scope
+  ansible.builtin.include_tasks: local_rpms.yml
+  when: fedora_parity.local_rpms | length > 0

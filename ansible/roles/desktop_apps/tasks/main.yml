@@ -1,0 +1,35 @@
+---
+- ansible.builtin.import_tasks: fonts.yml
+  tags: fonts
+
+- ansible.builtin.import_tasks: flatpak.yml
+  tags: flatpak
+
+- ansible.builtin.import_tasks: vendor_apps.yml
+
+- ansible.builtin.import_tasks: kicad_python.yml
+  tags: kicad
+  vars:
+    desktop_apps_kicad_venv: "{{ workstation_home }}/.local/share/kicad-python-3.14"
+
+- ansible.builtin.import_tasks: cosmic_swipe.yml
+  tags: cosmic_swipe
+
+- name: Port the PDF thumbnailer only when COSMIC Files is installed
+  when: fedora_cosmic_files
+  tags: pdf_thumbnailer
+  block:
+    - name: Create user thumbnailer directory
+      ansible.builtin.file:
+        path: "{{ workstation_home }}/.local/share/thumbnailers"
+        state: directory
+        mode: "0755"
+    - ansible.builtin.import_tasks: pdf_thumbnailer.yml
+
+- ansible.builtin.import_tasks: appimagelauncher.yml
+  tags: appimagelauncher
+  when: install_appimagelauncher | bool
+
+- ansible.builtin.import_tasks: dropbox.yml
+  tags: [desktop_packages, dropbox]
+  when: install_dropbox | bool and fedora_desktop_rpms.results[1].rc != 0

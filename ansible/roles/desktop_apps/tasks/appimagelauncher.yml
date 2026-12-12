@@ -1,0 +1,74 @@
+---
+- name: Check installed AppImageLauncher version
+  ansible.builtin.command:
+    argv: [/usr/bin/rpm, -q, --qf, '%{EPOCHNUM}-%{VERSION}-%{RELEASE}.%{ARCH}', appimagelauncher.x86_64]
+  register: fedora_appimage_rpm
+  failed_when: fedora_appimage_rpm.rc not in [0, 1]
+  changed_when: false
+  check_mode: false
+
+- name: Report opted-in AppImageLauncher preview
+  ansible.builtin.debug:
+    msg: "Would install the checksummed upstream x86_64 RPM at {{ pinned_downloads.appimagelauncher.version }}."
+  changed_when: true
+  when: ansible_check_mode and fedora_appimage_rpm.stdout != pinned_downloads.appimagelauncher.rpm_evr_arch
+
+- name: Install the reviewed AppImageLauncher RPM
+  become: true
+  when: not ansible_check_mode and fedora_appimage_rpm.stdout != pinned_downloads.appimagelauncher.rpm_evr_arch
+  block:
+    - name: Create root-owned AppImageLauncher staging directory
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: workstation-appimagelauncher-
+      register: fedora_appimage_stage
+
+    - name: Download the approved RPM bytes
+      ansible.builtin.get_url:
+        url: "{{ pinned_downloads.appimagelauncher.url }}"
+        checksum: "sha256:{{ pinned_downloads.appimagelauncher.sha256 }}"
+        dest: "{{ fedora_appimage_stage.path }}/appimagelauncher.rpm"
+        mode: "0600"
+
+    - name: Check the pinned AppImageLauncher RPM identity
+      ansible.builtin.command:
+        argv:
+          - /usr/bin/rpm
+          - -qp
+          - --qf
+          - '%{NAME} %{EPOCHNUM}-%{VERSION}-%{RELEASE}.%{ARCH}'
+          - "{{ fedora_appimage_stage.path }}/appimagelauncher.rpm"
+      register: fedora_appimage_artifact
+      changed_when: false
+      failed_when: >-
+        fedora_appimage_artifact.rc != 0 or
+        fedora_appimage_artifact.stdout != 'appimagelauncher ' ~ pinned_downloads.appimagelauncher.rpm_evr_arch
+
+    - name: Install only the pinned local RPM and RPM-signed Fedora dependencies
+      ansible.builtin.command:
+        argv:
+          - /usr/bin/dnf5
+          - --repo=fedora,updates
+          - --setopt=pkg_gpgcheck=True
+          - --setopt=localpkg_gpgcheck=False
+          - --setopt=install_weak_deps=False
+          - "--exclude={{ fedora_parity.excludes | join(',') }}"
+          - install
+          - --assumeyes
+          - "{{ fedora_appimage_stage.path }}/appimagelauncher.rpm"
+      changed_when: true
+
+    - name: Confirm the approved AppImageLauncher RPM version after the transaction
+      ansible.builtin.command:
+        argv: [/usr/bin/rpm, -q, --qf, '%{EPOCHNUM}-%{VERSION}-%{RELEASE}.%{ARCH}', appimagelauncher.x86_64]
+      register: fedora_appimage_after
+      changed_when: false
+      failed_when: >-
+        fedora_appimage_after.rc != 0 or
+        fedora_appimage_after.stdout != pinned_downloads.appimagelauncher.rpm_evr_arch
+  always:
+    - name: Delete only the AppImageLauncher staging directory
+      ansible.builtin.file:
+        path: "{{ fedora_appimage_stage.path }}"
+        state: absent
+      when: fedora_appimage_stage.path is defined

@@ -1,0 +1,117 @@
+---
+- name: Assert traditional Fedora 45 x86_64 and unprivileged target user
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['distribution'] == 'Fedora'
+      - ansible_facts['distribution_major_version'] == '45'
+      - ansible_facts['architecture'] == 'x86_64'
+      - ansible_facts['user_uid'] != 0
+      - not ('/run/ostree-booted' is exists)
+    fail_msg: Run as the desktop user on traditional Fedora 45 x86_64, with sudo available.
+
+- name: Inspect current systemd and COSMIC capabilities
+  ansible.builtin.set_fact:
+    fedora_systemd_booted: "{{ '/run/systemd/system' is directory }}"
+    fedora_user_systemd: >-
+      {{ ('/run/user/' ~ ansible_facts['user_uid'] ~ '/bus') is exists }}
+    fedora_cosmic_files: "{{ '/usr/bin/cosmic-files' is file }}"
+
+- name: Identify installed packages for desktop gates
+  ansible.builtin.command:
+    argv: [/usr/bin/rpm, -q, --qf, '%{NEVRA}', "{{ item }}"]
+  loop: [cosmic-comp, nautilus]
+  register: fedora_desktop_rpms
+  check_mode: false
+  changed_when: false
+  failed_when: fedora_desktop_rpms.rc not in [0, 1]
+
+- name: Determine COSMIC gesture compatibility and opt-in role scope
+  ansible.builtin.set_fact:
+    fedora_cosmic_swipe_ready: >-
+      {{ install_cosmic_swipe | bool and fedora_cosmic_files
+         and '/usr/bin/cosmic-comp' is file
+         and fedora_desktop_rpms.results[0].rc == 0
+         and fedora_desktop_rpms.results[0].stdout in (lookup('ansible.builtin.file', repo_root ~ '/inventory/cosmic-swipe-builds.json') | from_json) }}
+    fedora_snapper_selected: >-
+      {{ 'snapper' not in ansible_skip_tags and
+         (ansible_run_tags | intersect(['all', 'snapper', 'snapper_core']) | length > 0) }}
+    fedora_hibernate_selected: >-
+      {{ enable_hibernation | bool and 'snapper' not in ansible_skip_tags and 'hibernation' not in ansible_skip_tags
+         and (ansible_run_tags | intersect(['all', 'snapper', 'hibernation']) | length > 0) }}
+
+- name: Inspect the mounted root for Snapper
+  ansible.builtin.command:
+    argv: [/usr/bin/python3, "{{ repo_root }}/scripts/fedora_boot.py", snapshots]
+  register: fedora_snapshot_probe
+  become: true
+  changed_when: false
+  check_mode: false
+
+- name: Select compatible snapshot layout
+  ansible.builtin.set_fact:
+    fedora_snapshot_status: "{{ fedora_snapshot_probe.stdout | from_json }}"
+
+- name: Determine whether Snapper can be enabled
+  ansible.builtin.set_fact:
+    fedora_snapper_ready: "{{ enable_snapper | bool and fedora_snapshot_status.ok }}"
+
+- name: Report why Snapper is unavailable
+  ansible.builtin.debug:
+    msg: "Snapshots unavailable — {{ fedora_snapshot_status.reason }}"
+  when: enable_snapper | bool and fedora_snapper_selected and not fedora_snapper_ready
+
+- name: Report why COSMIC gestures will not be enabled
+  ansible.builtin.debug:
+    msg: "cosmic-swipe requires an exact Fedora COSMIC build verified to fire each gesture once."
+  when: install_cosmic_swipe | bool and not fedora_cosmic_swipe_ready
+
+- name: Validate hibernation layout before any package or configuration changes
+  ansible.builtin.command:
+    argv: [/usr/bin/python3, "{{ repo_root }}/scripts/fedora_boot.py", hibernate, --check, --swapfile, "{{ hibernate_swapfile }}"]
+  become: true
+  changed_when: false
+  check_mode: false
+  when: fedora_hibernate_selected
+
+- name: Check all selected mappings, RPM versions, and the DNF5 dependency transaction
+  ansible.builtin.command:
+    argv:
+      - /usr/bin/python3
+      - "{{ repo_root }}/scripts/parity.py"
+      - preflight
+      - "--tags={{ ansible_run_tags | join(',') }}"
+      - "--skip-tags={{ ansible_skip_tags | join(',') }}"
+      - "--conditions={{ fedora_conditions | to_json }}"
+  vars:
+    fedora_conditions:
+      snapper: "{{ fedora_snapper_ready }}"
+      hibernate: "{{ fedora_hibernate_selected }}"
+      cosmic_files: "{{ fedora_cosmic_files }}"
+      cosmic_swipe: "{{ fedora_cosmic_swipe_ready }}"
+      nvme: "{{ install_samsung_970_evo_nvme_rule | bool }}"
+      appimagelauncher: "{{ install_appimagelauncher | bool }}"
+      dropbox_nautilus: "{{ install_dropbox | bool and fedora_desktop_rpms.results[1].rc == 0 }}"
+      dropbox_standalone: "{{ install_dropbox | bool and fedora_desktop_rpms.results[1].rc != 0 }}"
+      stm32: "{{ 'stm32' in ansible_run_tags }}"
+      synology_lab: "{{ 'synology_lab' in ansible_run_tags }}"
+      nvim: "{{ nvim_config_repo | length > 0 }}"
+  register: fedora_parity_result
+  changed_when: false
+  check_mode: false
+
+- name: Load the scoped parity report and trusted repository definitions
+  ansible.builtin.set_fact:
+    fedora_parity: "{{ fedora_parity_result.stdout | from_json }}"
+    fedora_vendors: "{{ lookup('ansible.builtin.file', repo_root ~ '/inventory/vendors.json') | from_json }}"
+
+- name: Report unresolved parity items by name
+  ansible.builtin.debug:
+    var: fedora_parity.gaps
+  when: fedora_parity.gaps | length > 0
+
+- name: Refuse apply before changes when a required mapping is unresolved
+  ansible.builtin.assert:
+    that:
+      - fedora_parity.gaps | length == 0
+    fail_msg: Resolve the items above before applying the selected scope. See docs/OPEN_WORK.md.
+  when: not ansible_check_mode

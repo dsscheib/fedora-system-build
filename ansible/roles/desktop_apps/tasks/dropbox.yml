@@ -1,0 +1,26 @@
+---
+- name: Stage the vendor Fedora Dropbox CLI and daemon without Nautilus
+  ansible.builtin.command:
+    argv: >-
+      {{ ['/usr/bin/python3', repo_root ~ '/scripts/dropbox_standalone.py',
+          pinned_downloads.dropbox_fedora.url, pinned_downloads.dropbox_fedora.sha256,
+          pinned_downloads.dropbox_daemon.url, pinned_downloads.dropbox_daemon.sha256,
+          pinned_downloads.dropbox_key.url, pinned_downloads.dropbox_key.fingerprint] +
+          (['--check'] if ansible_check_mode else []) }}
+  register: fedora_dropbox_stage
+  check_mode: false
+  changed_when: fedora_dropbox_stage.stdout is match('^(Changed|Would change)')
+
+- name: Register standalone Dropbox launcher without autostart
+  ansible.builtin.copy:
+    dest: "{{ workstation_home }}/.local/share/applications/fedora-workstation-dropbox.desktop"
+    mode: "0644"
+    content: |
+      [Desktop Entry]
+      Type=Application
+      Name=Dropbox
+      Exec="{{ workstation_local_bin }}/dropbox" start
+      Icon={{ workstation_home }}/.local/share/icons/hicolor/256x256/apps/dropbox-fedora-workstation.png
+      Terminal=false
+      Categories=Network;FileTransfer;
+  when: not ansible_check_mode or (workstation_home ~ '/.local/share/applications') is directory

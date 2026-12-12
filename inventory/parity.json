@@ -1,0 +1,3262 @@
+{
+  "baseline": {
+    "pop": "52ef6fc",
+    "endeavour": "0d40542"
+  },
+  "target": "Fedora 45 x86_64",
+  "entries": [
+    {
+      "id": "apt_base_packages:ca-certificates",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q ca-certificates",
+      "status": "mapped",
+      "packages": [
+        "ca-certificates"
+      ]
+    },
+    {
+      "id": "apt_base_packages:curl",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q curl",
+      "status": "mapped",
+      "packages": [
+        "curl"
+      ]
+    },
+    {
+      "id": "apt_base_packages:git",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q git",
+      "status": "mapped",
+      "packages": [
+        "git"
+      ]
+    },
+    {
+      "id": "apt_base_packages:gnupg",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q gnupg2",
+      "status": "mapped",
+      "packages": [
+        "gnupg2"
+      ]
+    },
+    {
+      "id": "apt_base_packages:jq",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q jq",
+      "status": "mapped",
+      "packages": [
+        "jq"
+      ]
+    },
+    {
+      "id": "apt_base_packages:unzip",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q unzip",
+      "status": "mapped",
+      "packages": [
+        "unzip"
+      ]
+    },
+    {
+      "id": "apt_base_packages:tar",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q tar",
+      "status": "mapped",
+      "packages": [
+        "tar"
+      ]
+    },
+    {
+      "id": "apt_base_packages:xz-utils",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q xz",
+      "status": "mapped",
+      "packages": [
+        "xz"
+      ]
+    },
+    {
+      "id": "apt_base_packages:fontconfig",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q fontconfig",
+      "status": "mapped",
+      "packages": [
+        "fontconfig"
+      ]
+    },
+    {
+      "id": "apt_base_packages:python3",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q python3",
+      "status": "mapped",
+      "packages": [
+        "python3"
+      ]
+    },
+    {
+      "id": "apt_base_packages:python3-venv",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q python3",
+      "status": "mapped",
+      "packages": [
+        "python3"
+      ]
+    },
+    {
+      "id": "apt_base_packages:python3-pil",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q python3-pillow",
+      "status": "mapped",
+      "packages": [
+        "python3-pillow"
+      ]
+    },
+    {
+      "id": "apt_base_packages:python3-yaml",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q python3-pyyaml",
+      "status": "mapped",
+      "packages": [
+        "python3-pyyaml"
+      ]
+    },
+    {
+      "id": "apt_base_packages:python3-debian",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "plumbing",
+      "tags": [
+        "system"
+      ],
+      "provider": "not needed on Fedora",
+      "version": "n/a",
+      "activation": "always",
+      "check": "Only optional lab extraction reads a Debian data archive.",
+      "status": "deviation"
+    },
+    {
+      "id": "apt_base_packages:python3-apt",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "plumbing",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q python3-libdnf5",
+      "status": "mapped",
+      "packages": [
+        "python3-libdnf5"
+      ]
+    },
+    {
+      "id": "apt_base_packages:ufw",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "plumbing",
+      "tags": [
+        "system"
+      ],
+      "provider": "existing host firewall",
+      "version": "n/a",
+      "activation": "always",
+      "check": "Compare active firewall before and after.",
+      "status": "deviation"
+    },
+    {
+      "id": "apt_base_packages:bash-completion",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q bash-completion",
+      "status": "mapped",
+      "packages": [
+        "bash-completion"
+      ]
+    },
+    {
+      "id": "apt_base_packages:desktop-file-utils",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system",
+        "desktop_apps",
+        "desktop_gui",
+        "arduino",
+        "saleae",
+        "hyper_backup"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q desktop-file-utils",
+      "status": "mapped",
+      "packages": [
+        "desktop-file-utils"
+      ]
+    },
+    {
+      "id": "apt_base_packages:age",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_base_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q age",
+      "status": "mapped",
+      "packages": [
+        "age"
+      ]
+    },
+    {
+      "id": "apt_system_packages:systemd-oomd",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_system_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "systemctl is-active systemd-oomd",
+      "status": "mapped",
+      "packages": [
+        "systemd",
+        "systemd-oomd-defaults"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:zsh",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q zsh",
+      "status": "mapped",
+      "packages": [
+        "zsh"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:zsh-autosuggestions",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q zsh-autosuggestions",
+      "status": "mapped",
+      "packages": [
+        "zsh-autosuggestions"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:zsh-syntax-highlighting",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q zsh-syntax-highlighting",
+      "status": "mapped",
+      "packages": [
+        "zsh-syntax-highlighting"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:fish",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q fish",
+      "status": "mapped",
+      "packages": [
+        "fish"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:tmux",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q tmux",
+      "status": "mapped",
+      "packages": [
+        "tmux"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:flatpak",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system",
+        "desktop_apps",
+        "desktop_gui",
+        "flatpak"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q flatpak",
+      "status": "mapped",
+      "packages": [
+        "flatpak"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:nasm",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q nasm",
+      "status": "mapped",
+      "packages": [
+        "nasm"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:cmake",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q cmake",
+      "status": "mapped",
+      "packages": [
+        "cmake"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:ninja-build",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q ninja-build",
+      "status": "mapped",
+      "packages": [
+        "ninja-build"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:gettext",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q gettext",
+      "status": "mapped",
+      "packages": [
+        "gettext"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:xclip",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q xclip",
+      "status": "mapped",
+      "packages": [
+        "xclip"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:wl-clipboard",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q wl-clipboard",
+      "status": "mapped",
+      "packages": [
+        "wl-clipboard"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:python3-pip",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q python3-pip",
+      "status": "mapped",
+      "packages": [
+        "python3-pip"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:luarocks",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q luarocks",
+      "status": "mapped",
+      "packages": [
+        "luarocks"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:pkg-config",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q pkgconf-pkg-config",
+      "status": "mapped",
+      "packages": [
+        "pkgconf-pkg-config"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:libssl-dev",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q openssl-devel",
+      "status": "mapped",
+      "packages": [
+        "openssl-devel"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:shellcheck",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q ShellCheck",
+      "status": "mapped",
+      "packages": [
+        "ShellCheck"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:cppcheck",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q cppcheck",
+      "status": "mapped",
+      "packages": [
+        "cppcheck"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:bind9-dnsutils",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q bind-utils",
+      "status": "mapped",
+      "packages": [
+        "bind-utils"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:netcat-openbsd",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q netcat",
+      "status": "mapped",
+      "packages": [
+        "netcat"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:network-manager-openvpn-gnome",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q NetworkManager-openvpn-gnome",
+      "status": "mapped",
+      "packages": [
+        "NetworkManager-openvpn-gnome"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:rsync",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q rsync",
+      "status": "mapped",
+      "packages": [
+        "rsync"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:wget",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "wget1 --version (GNU Wget 1.x)",
+      "status": "mapped",
+      "packages": [
+        "wget1"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:kitty",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q kitty",
+      "status": "mapped",
+      "packages": [
+        "kitty"
+      ]
+    },
+    {
+      "id": "apt_dependency_packages:libsecret-tools",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_dependency_packages",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q libsecret",
+      "status": "mapped",
+      "packages": [
+        "libsecret"
+      ]
+    },
+    {
+      "id": "apt_toolchain_base_packages:build-essential",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_toolchain_base_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "gcc"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q gcc gcc-c++ make glibc-devel",
+      "status": "mapped",
+      "packages": [
+        "gcc",
+        "gcc-c++",
+        "make",
+        "glibc-devel"
+      ]
+    },
+    {
+      "id": "apt_toolchain_base_packages:binutils",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_toolchain_base_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "gcc"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q binutils",
+      "status": "mapped",
+      "packages": [
+        "binutils"
+      ]
+    },
+    {
+      "id": "apt_toolchain_base_packages:gdb",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_toolchain_base_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "gcc"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q gdb",
+      "status": "mapped",
+      "packages": [
+        "gdb"
+      ]
+    },
+    {
+      "id": "apt_toolchain_base_packages:make",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_toolchain_base_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "gcc"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q make",
+      "status": "mapped",
+      "packages": [
+        "make"
+      ]
+    },
+    {
+      "id": "apt_toolchain_base_packages:dpkg-dev",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_toolchain_base_packages",
+      "category": "plumbing",
+      "tags": [
+        "toolchains",
+        "gcc"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q binutils",
+      "status": "mapped",
+      "packages": [
+        "binutils"
+      ]
+    },
+    {
+      "id": "apt_toolchain_base_packages:libc6-dev",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_toolchain_base_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "gcc"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q glibc-devel",
+      "status": "mapped",
+      "packages": [
+        "glibc-devel"
+      ]
+    },
+    {
+      "id": "apt_arm_packages:gcc-arm-none-eabi",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_arm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "arm",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -c an isolated source.",
+      "status": "mapped",
+      "packages": [
+        "arm-none-eabi-gcc-cs",
+        "arm-none-eabi-newlib"
+      ]
+    },
+    {
+      "id": "apt_arm_packages:binutils-arm-none-eabi",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_arm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "arm",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q arm-none-eabi-binutils-cs",
+      "status": "mapped",
+      "packages": [
+        "arm-none-eabi-binutils-cs"
+      ]
+    },
+    {
+      "id": "apt_arm_packages:gcc-aarch64-linux-gnu",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_arm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "arm",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "aarch64-linux-gnu-gcc -c an isolated source and inspect the ELF target.",
+      "status": "mapped",
+      "packages": [
+        "gcc-aarch64-linux-gnu"
+      ]
+    },
+    {
+      "id": "apt_arm_packages:binutils-aarch64-linux-gnu",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_arm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "arm",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q binutils-aarch64-linux-gnu",
+      "status": "mapped",
+      "packages": [
+        "binutils-aarch64-linux-gnu"
+      ]
+    },
+    {
+      "id": "apt_arm_packages:gdb-multiarch",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_arm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "arm",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "gdb --batch -ex \"set architecture arm\" -ex \"set architecture aarch64\"",
+      "status": "mapped",
+      "packages": [
+        "gdb"
+      ]
+    },
+    {
+      "id": "apt_arm_packages:openocd",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_arm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "arm",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q openocd",
+      "status": "mapped",
+      "packages": [
+        "openocd"
+      ]
+    },
+    {
+      "id": "apt_arm_packages:stlink-tools",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_arm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "arm",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q stlink",
+      "status": "mapped",
+      "packages": [
+        "stlink"
+      ]
+    },
+    {
+      "id": "apt_arm_packages:libusb-1.0-0-dev",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_arm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "arm",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q libusb1-devel",
+      "status": "mapped",
+      "packages": [
+        "libusb1-devel"
+      ]
+    },
+    {
+      "id": "apt_arm_packages:libftdi1-2",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_arm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "arm",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q libftdi",
+      "status": "mapped",
+      "packages": [
+        "libftdi"
+      ]
+    },
+    {
+      "id": "apt_arm_packages:picocom",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_arm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "arm",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q picocom",
+      "status": "mapped",
+      "packages": [
+        "picocom"
+      ]
+    },
+    {
+      "id": "apt_avr_packages:gcc-avr",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_avr_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "avr",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "avr-gcc -mmcu=atmega328p -c an isolated source.",
+      "status": "mapped",
+      "packages": [
+        "avr-gcc"
+      ]
+    },
+    {
+      "id": "apt_avr_packages:binutils-avr",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_avr_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "avr",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q avr-binutils",
+      "status": "mapped",
+      "packages": [
+        "avr-binutils"
+      ]
+    },
+    {
+      "id": "apt_avr_packages:avr-libc",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_avr_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "avr",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q avr-libc",
+      "status": "mapped",
+      "packages": [
+        "avr-libc"
+      ]
+    },
+    {
+      "id": "apt_avr_packages:avrdude",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_avr_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "avr",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q avrdude",
+      "status": "mapped",
+      "packages": [
+        "avrdude"
+      ]
+    },
+    {
+      "id": "apt_avr_packages:gdb-avr",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_avr_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "avr",
+        "arm-avr"
+      ],
+      "provider": "rpm:local",
+      "version": "GNU GDB 15.1, AVR target",
+      "activation": "always",
+      "check": "bash tests/avr_gdb.sh",
+      "status": "mapped",
+      "local_rpm": "avr-gdb",
+      "detail": "Native Fedora build from checked GNU source with AVR simulation and Python. Does not replace Fedora's general GDB."
+    },
+    {
+      "id": "apt_avr_packages:libusb-1.0-0-dev",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_avr_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "avr",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q libusb1-devel",
+      "status": "mapped",
+      "packages": [
+        "libusb1-devel"
+      ]
+    },
+    {
+      "id": "apt_avr_packages:libftdi1-2",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_avr_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "avr",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q libftdi",
+      "status": "mapped",
+      "packages": [
+        "libftdi"
+      ]
+    },
+    {
+      "id": "apt_avr_packages:picocom",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_avr_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "avr",
+        "arm-avr"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q picocom",
+      "status": "mapped",
+      "packages": [
+        "picocom"
+      ]
+    },
+    {
+      "id": "apt_riscv_packages:gcc-riscv64-unknown-elf",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_riscv_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "riscv"
+      ],
+      "provider": "rpm:local",
+      "version": "14.2.0+19 (riscv64-unknown-elf)",
+      "activation": "always",
+      "check": "bash tests/riscv_toolchain.sh",
+      "status": "mapped",
+      "local_rpm": "riscv64-gcc",
+      "detail": "Fedora-local RPM retaining the exact Pop bare-metal compiler and a private matching ISL runtime. Not the Fedora Linux target."
+    },
+    {
+      "id": "apt_riscv_packages:binutils-riscv64-unknown-elf",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_riscv_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "riscv"
+      ],
+      "provider": "rpm:local",
+      "version": "2.45.50.20251209-1ubuntu1+7build1 (riscv64-unknown-elf)",
+      "activation": "always",
+      "check": "bash tests/riscv_toolchain.sh",
+      "status": "mapped",
+      "local_rpm": "riscv64-binutils",
+      "detail": "Fedora-local RPM from the checksummed Pop bare-metal Binutils data."
+    },
+    {
+      "id": "apt_riscv_packages:picolibc-riscv64-unknown-elf",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_riscv_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "riscv"
+      ],
+      "provider": "rpm:local",
+      "version": "1.8.10-3 (riscv64-unknown-elf)",
+      "activation": "always",
+      "check": "bash tests/riscv_toolchain.sh",
+      "status": "mapped",
+      "local_rpm": "riscv64-picolibc",
+      "detail": "Fedora-local RPM from the checksummed Pop Picolibc data, including RV32 and RV64 multilibs."
+    },
+    {
+      "id": "apt_riscv_packages:qemu-system-misc",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_riscv_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "embedded",
+        "riscv"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q qemu-system-alpha-core qemu-system-avr-core qemu-system-hppa-core qemu-system-loongarch64-core qemu-system-m68k-core qemu-system-microblaze-core qemu-system-or1k-core qemu-system-riscv-core qemu-system-rx-core qemu-system-sh4-core qemu-system-tricore-core qemu-system-xtensa-core",
+      "status": "mapped",
+      "packages": [
+        "qemu-system-alpha-core",
+        "qemu-system-avr-core",
+        "qemu-system-hppa-core",
+        "qemu-system-loongarch64-core",
+        "qemu-system-m68k-core",
+        "qemu-system-microblaze-core",
+        "qemu-system-or1k-core",
+        "qemu-system-riscv-core",
+        "qemu-system-rx-core",
+        "qemu-system-sh4-core",
+        "qemu-system-tricore-core",
+        "qemu-system-xtensa-core"
+      ],
+      "detail": "Fedora core emulator subpackages cover the Pop qemu-system-misc binary targets, plus RISC-V. Both QEMU versions postdate the Nios II removal."
+    },
+    {
+      "id": "apt_podman_packages:podman",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_podman_packages",
+      "category": "software",
+      "tags": [
+        "containers",
+        "podman"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q podman",
+      "status": "mapped",
+      "packages": [
+        "podman"
+      ]
+    },
+    {
+      "id": "apt_podman_packages:buildah",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_podman_packages",
+      "category": "software",
+      "tags": [
+        "containers",
+        "podman"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q buildah",
+      "status": "mapped",
+      "packages": [
+        "buildah"
+      ]
+    },
+    {
+      "id": "apt_podman_packages:skopeo",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_podman_packages",
+      "category": "software",
+      "tags": [
+        "containers",
+        "podman"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q skopeo",
+      "status": "mapped",
+      "packages": [
+        "skopeo"
+      ]
+    },
+    {
+      "id": "apt_podman_packages:uidmap",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_podman_packages",
+      "category": "software",
+      "tags": [
+        "containers",
+        "podman"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q shadow-utils-subid",
+      "status": "mapped",
+      "packages": [
+        "shadow-utils-subid"
+      ]
+    },
+    {
+      "id": "apt_podman_packages:slirp4netns",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_podman_packages",
+      "category": "software",
+      "tags": [
+        "containers",
+        "podman"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q slirp4netns",
+      "status": "mapped",
+      "packages": [
+        "slirp4netns"
+      ]
+    },
+    {
+      "id": "apt_podman_packages:podman-compose",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_podman_packages",
+      "category": "software",
+      "tags": [
+        "containers",
+        "podman"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q podman-compose",
+      "status": "mapped",
+      "packages": [
+        "podman-compose"
+      ]
+    },
+    {
+      "id": "apt_desktop_packages:avra",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_desktop_packages",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q avra",
+      "status": "mapped",
+      "packages": [
+        "avra"
+      ]
+    },
+    {
+      "id": "apt_desktop_packages:avrdude-doc",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_desktop_packages",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "test -f /usr/share/doc/avrdude/avrdude.pdf",
+      "status": "mapped",
+      "packages": [
+        "avrdude"
+      ]
+    },
+    {
+      "id": "apt_desktop_packages:litecli",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_desktop_packages",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q litecli",
+      "status": "mapped",
+      "packages": [
+        "litecli"
+      ]
+    },
+    {
+      "id": "apt_desktop_packages:pgcli",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_desktop_packages",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q pgcli",
+      "status": "mapped",
+      "packages": [
+        "pgcli"
+      ]
+    },
+    {
+      "id": "apt_desktop_packages:mycli",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_desktop_packages",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q mycli",
+      "status": "mapped",
+      "packages": [
+        "mycli"
+      ]
+    },
+    {
+      "id": "apt_desktop_packages:openscad",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_desktop_packages",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q openscad",
+      "status": "mapped",
+      "packages": [
+        "openscad"
+      ]
+    },
+    {
+      "id": "apt_desktop_packages:libreoffice",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_desktop_packages",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q libreoffice",
+      "status": "mapped",
+      "packages": [
+        "libreoffice"
+      ]
+    },
+    {
+      "id": "apt_desktop_packages:evince",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_desktop_packages",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q evince",
+      "status": "mapped",
+      "packages": [
+        "evince"
+      ]
+    },
+    {
+      "id": "apt_desktop_packages:poppler-utils",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_desktop_packages",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages",
+        "pdf_thumbnailer"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q poppler-utils",
+      "status": "mapped",
+      "packages": [
+        "poppler-utils"
+      ]
+    },
+    {
+      "id": "apt_desktop_packages:pulseview",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_desktop_packages",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q pulseview",
+      "status": "mapped",
+      "packages": [
+        "pulseview"
+      ]
+    },
+    {
+      "id": "apt_desktop_packages:sigrok-cli",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_desktop_packages",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q sigrok-cli",
+      "status": "mapped",
+      "packages": [
+        "sigrok-cli"
+      ]
+    },
+    {
+      "id": "apt_desktop_packages:sigrok-firmware-fx2lafw",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_desktop_packages",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q sigrok-firmware-fx2lafw",
+      "status": "mapped",
+      "packages": [
+        "sigrok-firmware-fx2lafw"
+      ]
+    },
+    {
+      "id": "apt_hyper_backup_deps:bzip2",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_hyper_backup_deps",
+      "category": "plumbing",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "hyper_backup"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q bzip2",
+      "status": "mapped",
+      "packages": [
+        "bzip2"
+      ]
+    },
+    {
+      "id": "apt_hyper_backup_deps:libnss3",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_hyper_backup_deps",
+      "category": "plumbing",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "hyper_backup"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q nss",
+      "status": "mapped",
+      "packages": [
+        "nss"
+      ]
+    },
+    {
+      "id": "apt_hyper_backup_deps:libxss1",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_hyper_backup_deps",
+      "category": "plumbing",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "hyper_backup"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q libXScrnSaver",
+      "status": "mapped",
+      "packages": [
+        "libXScrnSaver"
+      ]
+    },
+    {
+      "id": "apt_hyper_backup_deps:libxml2",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_hyper_backup_deps",
+      "category": "plumbing",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "hyper_backup"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q libxml2_2.13",
+      "status": "mapped",
+      "detail": "The pinned Explorer and QtWebEngineProcess require the libxml2.so.2 ABI.",
+      "packages": [
+        "libxml2_2.13"
+      ]
+    },
+    {
+      "id": "hyper-backup-legacy-libcrypt",
+      "pop": "ansible/group_vars/all/downloads.yml#hyper_backup_explorer",
+      "category": "plumbing",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "hyper_backup"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q libxcrypt-compat",
+      "status": "mapped",
+      "detail": "The pinned Explorer and img_worker require libcrypt.so.1.",
+      "packages": [
+        "libxcrypt-compat"
+      ]
+    },
+    {
+      "id": "apt_hyper_backup_deps:libxslt1.1",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_hyper_backup_deps",
+      "category": "plumbing",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "hyper_backup"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q libxslt",
+      "status": "mapped",
+      "packages": [
+        "libxslt"
+      ]
+    },
+    {
+      "id": "apt_hyper_backup_deps:libgl1",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_hyper_backup_deps",
+      "category": "plumbing",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "hyper_backup"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q libglvnd-glx",
+      "status": "mapped",
+      "packages": [
+        "libglvnd-glx"
+      ]
+    },
+    {
+      "id": "apt_hyper_backup_deps:libxkbcommon-x11-0",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_hyper_backup_deps",
+      "category": "plumbing",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "hyper_backup"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q libxkbcommon-x11",
+      "status": "mapped",
+      "packages": [
+        "libxkbcommon-x11"
+      ]
+    },
+    {
+      "id": "apt_hyper_backup_deps:libxcb-xinerama0",
+      "pop": "ansible/group_vars/all/00-defaults.yml#apt_hyper_backup_deps",
+      "category": "plumbing",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "hyper_backup"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q libxcb",
+      "status": "mapped",
+      "packages": [
+        "libxcb"
+      ]
+    },
+    {
+      "id": "llvm_packages:clang",
+      "pop": "ansible/group_vars/all/00-defaults.yml#llvm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "llvm"
+      ],
+      "provider": "rpm:fedora",
+      "version": "23.x",
+      "activation": "always",
+      "check": "rpm -q clang",
+      "status": "mapped",
+      "packages": [
+        "clang"
+      ]
+    },
+    {
+      "id": "llvm_packages:clangd",
+      "pop": "ansible/group_vars/all/00-defaults.yml#llvm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "llvm"
+      ],
+      "provider": "rpm:fedora",
+      "version": "23.x",
+      "activation": "always",
+      "check": "rpm -q clang-tools-extra",
+      "status": "mapped",
+      "packages": [
+        "clang-tools-extra"
+      ]
+    },
+    {
+      "id": "llvm_packages:clang-format",
+      "pop": "ansible/group_vars/all/00-defaults.yml#llvm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "llvm"
+      ],
+      "provider": "rpm:fedora",
+      "version": "23.x",
+      "activation": "always",
+      "check": "rpm -q clang-tools-extra",
+      "status": "mapped",
+      "packages": [
+        "clang-tools-extra"
+      ]
+    },
+    {
+      "id": "llvm_packages:clang-tidy",
+      "pop": "ansible/group_vars/all/00-defaults.yml#llvm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "llvm"
+      ],
+      "provider": "rpm:fedora",
+      "version": "23.x",
+      "activation": "always",
+      "check": "rpm -q clang-tools-extra",
+      "status": "mapped",
+      "packages": [
+        "clang-tools-extra"
+      ]
+    },
+    {
+      "id": "llvm_packages:lld",
+      "pop": "ansible/group_vars/all/00-defaults.yml#llvm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "llvm"
+      ],
+      "provider": "rpm:fedora",
+      "version": "23.x",
+      "activation": "always",
+      "check": "rpm -q lld",
+      "status": "mapped",
+      "packages": [
+        "lld"
+      ]
+    },
+    {
+      "id": "llvm_packages:lldb",
+      "pop": "ansible/group_vars/all/00-defaults.yml#llvm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "llvm"
+      ],
+      "provider": "rpm:fedora",
+      "version": "23.x",
+      "activation": "always",
+      "check": "rpm -q lldb",
+      "status": "mapped",
+      "packages": [
+        "lldb"
+      ]
+    },
+    {
+      "id": "llvm_packages:llvm",
+      "pop": "ansible/group_vars/all/00-defaults.yml#llvm_packages",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "llvm"
+      ],
+      "provider": "rpm:fedora",
+      "version": "23.x",
+      "activation": "always",
+      "check": "rpm -q llvm llvm-devel",
+      "status": "mapped",
+      "packages": [
+        "llvm",
+        "llvm-devel"
+      ]
+    },
+    {
+      "id": "gh",
+      "pop": "ansible/roles/system/tasks/main.yml",
+      "category": "software",
+      "tags": [
+        "system"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q gh",
+      "status": "mapped",
+      "packages": [
+        "gh"
+      ]
+    },
+    {
+      "id": "gcc",
+      "pop": "ansible/roles/toolchains/tasks/gcc.yml",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "gcc"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q gcc gcc-c++",
+      "status": "mapped",
+      "packages": [
+        "gcc",
+        "gcc-c++"
+      ]
+    },
+    {
+      "id": "llvm-git-clang-format",
+      "pop": "ansible/roles/toolchains/tasks/llvm.yml",
+      "category": "software",
+      "tags": [
+        "toolchains",
+        "llvm"
+      ],
+      "provider": "rpm:fedora",
+      "version": "23.x",
+      "activation": "always",
+      "check": "rpm -q git-clang-format",
+      "status": "mapped",
+      "packages": [
+        "git-clang-format"
+      ]
+    },
+    {
+      "id": "firefox",
+      "pop": "ansible/roles/browsers/tasks/firefox.yml",
+      "category": "software",
+      "tags": [
+        "browsers",
+        "firefox"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q firefox",
+      "status": "mapped",
+      "packages": [
+        "firefox"
+      ]
+    },
+    {
+      "id": "chrome",
+      "pop": "ansible/roles/browsers/tasks/chrome.yml",
+      "category": "software",
+      "tags": [
+        "browsers",
+        "chrome"
+      ],
+      "provider": "rpm:google-chrome",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q google-chrome-stable",
+      "status": "mapped",
+      "packages": [
+        "google-chrome-stable"
+      ]
+    },
+    {
+      "id": "vscode",
+      "pop": "ansible/roles/desktop_apps/tasks/apt_apps.yml",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "vscode"
+      ],
+      "provider": "rpm:vscode",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q code",
+      "status": "mapped",
+      "packages": [
+        "code"
+      ]
+    },
+    {
+      "id": "claude-code",
+      "pop": "ansible/roles/ai_agents/tasks/main.yml",
+      "category": "software",
+      "tags": [
+        "ai_agents",
+        "claudecode"
+      ],
+      "provider": "rpm:claude-code",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q claude-code",
+      "status": "mapped",
+      "packages": [
+        "claude-code"
+      ]
+    },
+    {
+      "id": "kicad",
+      "pop": "ansible/roles/desktop_apps/tasks/apt_apps.yml",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "kicad"
+      ],
+      "provider": "rpm:fedora",
+      "version": "10.0.x",
+      "activation": "always",
+      "check": "rpm -q kicad kicad-packages3d",
+      "status": "mapped",
+      "packages": [
+        "kicad",
+        "kicad-packages3d"
+      ]
+    },
+    {
+      "id": "btrfs-progs",
+      "pop": "ansible/roles/snapper/tasks/main.yml",
+      "category": "software",
+      "tags": [
+        "snapper",
+        "snapper_core"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "snapper",
+      "check": "rpm -q btrfs-progs",
+      "status": "mapped",
+      "packages": [
+        "btrfs-progs"
+      ]
+    },
+    {
+      "id": "python3-btrfsutil",
+      "pop": "ansible/roles/snapper/tasks/main.yml",
+      "category": "software",
+      "tags": [
+        "snapper",
+        "snapper_core"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "snapper",
+      "check": "rpm -q python3-btrfsutil",
+      "status": "mapped",
+      "packages": [
+        "python3-btrfsutil"
+      ]
+    },
+    {
+      "id": "snapper",
+      "pop": "ansible/roles/snapper/tasks/main.yml",
+      "category": "software",
+      "tags": [
+        "snapper",
+        "snapper_core"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "snapper",
+      "check": "rpm -q snapper",
+      "status": "mapped",
+      "packages": [
+        "snapper"
+      ]
+    },
+    {
+      "id": "libpam-snapper",
+      "pop": "ansible/roles/snapper/tasks/main.yml",
+      "category": "software",
+      "tags": [
+        "snapper",
+        "snapper_core"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "snapper",
+      "check": "rpm -q pam_snapper",
+      "status": "mapped",
+      "packages": [
+        "pam_snapper"
+      ],
+      "detail": "Install PAM module but leave the existing Fedora PAM stack untouched."
+    },
+    {
+      "id": "acl",
+      "pop": "ansible/roles/snapper/tasks/main.yml",
+      "category": "software",
+      "tags": [
+        "snapper",
+        "snapper_core"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "snapper",
+      "check": "rpm -q acl",
+      "status": "mapped",
+      "packages": [
+        "acl"
+      ]
+    },
+    {
+      "id": "git",
+      "pop": "ansible/roles/snapper/tasks/main.yml",
+      "category": "software",
+      "tags": [
+        "snapper",
+        "snapper_core"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "snapper",
+      "check": "rpm -q git",
+      "status": "mapped",
+      "packages": [
+        "git"
+      ]
+    },
+    {
+      "id": "snapper-gui",
+      "pop": "ansible/roles/snapper/tasks/main.yml",
+      "category": "software",
+      "tags": [
+        "snapper"
+      ],
+      "provider": "rpm:local",
+      "version": "0git.960a94834f-8",
+      "activation": "snapper",
+      "check": "Run tests/snapper_gui.py in a disposable session against a lab-* config.",
+      "status": "mapped",
+      "local_rpm": "snapper-gui",
+      "detail": "Original Snapper GUI from checksummed Pop data. Uses Fedora Python and GTK, and refreshes snapshots after D-Bus events without unmounting other programs' snapshots."
+    },
+    {
+      "id": "dnf-snapshots",
+      "pop": "scripts/snapper-apt-hook.sh",
+      "category": "plumbing",
+      "tags": [
+        "snapper",
+        "snapper_core"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "snapper",
+      "check": "rpm -q libdnf5-plugin-actions",
+      "status": "mapped",
+      "packages": [
+        "libdnf5-plugin-actions"
+      ]
+    },
+    {
+      "id": "firefox-developer-edition",
+      "pop": "ansible/roles/browsers/tasks/firefox.yml",
+      "category": "software",
+      "tags": [
+        "browsers",
+        "firefox"
+      ],
+      "provider": "Mozilla signed upstream archive",
+      "version": "current Developer Edition",
+      "activation": "always",
+      "check": "In both browsers open about:policies and compare Active with expected policy JSON.",
+      "status": "mapped"
+    },
+    {
+      "id": "firefox-policy",
+      "pop": "ansible/group_vars/all/00-defaults.yml#firefox_policies",
+      "category": "configuration",
+      "tags": [
+        "browsers",
+        "firefox"
+      ],
+      "provider": "system and Developer Edition policies.json",
+      "version": "same policies",
+      "activation": "always",
+      "check": "Verify uBlock Origin, locked GPC, telemetry disabled and no about:policies errors.",
+      "status": "mapped"
+    },
+    {
+      "id": "flatpak-remote",
+      "pop": "ansible/roles/desktop_apps/tasks/flatpak.yml",
+      "category": "plumbing",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "flatpak"
+      ],
+      "provider": "Flathub user remote",
+      "version": "current",
+      "activation": "always",
+      "check": "flatpak remotes --user",
+      "status": "mapped"
+    },
+    {
+      "id": "org.freecad.FreeCAD",
+      "pop": "ansible/group_vars/all/00-defaults.yml#flatpak_apps",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "flatpak"
+      ],
+      "provider": "Flathub user org.freecad.FreeCAD",
+      "version": "current",
+      "activation": "always",
+      "check": "flatpak info --user org.freecad.FreeCAD",
+      "status": "mapped"
+    },
+    {
+      "id": "com.orcaslicer.OrcaSlicer",
+      "pop": "ansible/group_vars/all/00-defaults.yml#flatpak_apps",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "flatpak"
+      ],
+      "provider": "Flathub user com.orcaslicer.OrcaSlicer",
+      "version": "current",
+      "activation": "always",
+      "check": "flatpak info --user com.orcaslicer.OrcaSlicer",
+      "status": "mapped"
+    },
+    {
+      "id": "font",
+      "pop": "ansible/group_vars/all/downloads.yml#font",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "fonts"
+      ],
+      "provider": "checksummed upstream artifact",
+      "version": "v3.5.1",
+      "activation": "always",
+      "check": "fc-list | grep JetBrainsMono",
+      "status": "mapped",
+      "pin": "font"
+    },
+    {
+      "id": "arduino_ide",
+      "pop": "ansible/group_vars/all/downloads.yml#arduino_ide",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "arduino"
+      ],
+      "provider": "checksummed upstream artifact",
+      "version": "2.3.11",
+      "activation": "always",
+      "check": "Launch Arduino IDE 2 and compile a sketch.",
+      "status": "mapped",
+      "pin": "arduino_ide"
+    },
+    {
+      "id": "saleae",
+      "pop": "ansible/group_vars/all/downloads.yml#saleae",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "saleae"
+      ],
+      "provider": "checksummed upstream artifact",
+      "version": "2.4.50",
+      "activation": "always",
+      "check": "Launch Logic 2 and enumerate analyzer with USB permissions.",
+      "status": "mapped",
+      "pin": "saleae"
+    },
+    {
+      "id": "hyper_backup_explorer",
+      "pop": "ansible/group_vars/all/downloads.yml#hyper_backup_explorer",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "hyper_backup"
+      ],
+      "provider": "checksummed upstream artifact",
+      "version": "3.0.1-0156",
+      "activation": "always",
+      "check": "Open a disposable Hyper Backup archive.",
+      "status": "mapped",
+      "pin": "hyper_backup_explorer"
+    },
+    {
+      "id": "synology",
+      "pop": "ansible/group_vars/all/downloads.yml#synology",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "synology"
+      ],
+      "provider": "checksummed upstream artifact",
+      "version": "4.2.1-20062",
+      "activation": "always",
+      "check": "Launch pinned client and sync a disposable file both directions with SELinux enforcing.",
+      "status": "gap",
+      "detail": "The pinned client opened on Fedora GNOME with SELinux enforcing. Bidirectional sync against a disposable Synology Drive share is not yet verified.",
+      "pin": "synology"
+    },
+    {
+      "id": "appimagelauncher",
+      "pop": "ansible/group_vars/all/downloads.yml#appimagelauncher",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "appimagelauncher"
+      ],
+      "provider": "checksummed upstream artifact",
+      "version": "v3.0.0-beta-3",
+      "activation": "appimagelauncher",
+      "check": "Integrate and cleanly remove a test AppImage.",
+      "status": "mapped",
+      "detail": "Official matching x86_64 RPM and published SHA-256, with dependencies resolved by DNF5 in the Fedora 45 container. GUI integration still needs desktop testing.",
+      "pin": "appimagelauncher"
+    },
+    {
+      "id": "cosmic_swipe",
+      "pop": "ansible/group_vars/all/downloads.yml#cosmic_swipe",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "cosmic_swipe"
+      ],
+      "provider": "checksummed upstream artifact",
+      "version": "v0.2.0",
+      "activation": "cosmic_swipe",
+      "check": "Four-finger up/down each fires once on the exact compositor build.",
+      "status": "mapped",
+      "pin": "cosmic_swipe"
+    },
+    {
+      "id": "antigravity_cli",
+      "pop": "ansible/group_vars/all/downloads.yml#antigravity_cli",
+      "category": "software",
+      "tags": [
+        "ai_agents",
+        "antigravity"
+      ],
+      "provider": "checksummed upstream artifact",
+      "version": "1.5.21",
+      "activation": "always",
+      "check": "agy --version and verify ask rules and user login.",
+      "status": "mapped",
+      "pin": "antigravity_cli"
+    },
+    {
+      "id": "dropbox",
+      "pop": "ansible/roles/desktop_apps/tasks/apt_apps.yml",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages",
+        "dropbox"
+      ],
+      "provider": "signed Fedora CLI payload and official Dropbox daemon, no Nautilus files",
+      "version": "282.4.9012",
+      "activation": "dropbox_standalone",
+      "check": "Link test account and sync without introducing Nautilus.",
+      "status": "mapped",
+      "detail": "Do not deploy the Fedora RPM as a package without Nautilus; extract only CLI and icon and verify the separately pinned official daemon.",
+      "pin": "dropbox_daemon"
+    },
+    {
+      "id": "nautilus-dropbox",
+      "pop": "ansible/roles/desktop_apps/tasks/apt_apps.yml",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages",
+        "dropbox"
+      ],
+      "provider": "rpm:dropbox",
+      "version": "Fedora 45 current",
+      "activation": "dropbox_nautilus",
+      "check": "rpm -q nautilus-dropbox",
+      "status": "mapped",
+      "packages": [
+        "nautilus-dropbox"
+      ]
+    },
+    {
+      "id": "pynvim",
+      "pop": "ansible/roles/workstation/tasks/main.yml",
+      "category": "configuration",
+      "tags": [
+        "workstation",
+        "neovim"
+      ],
+      "provider": "uv venv",
+      "version": "0.6.0",
+      "activation": "nvim",
+      "check": "Check pynvim in Neovim provider venv.",
+      "status": "mapped"
+    },
+    {
+      "id": "astronvim",
+      "pop": "ansible/roles/workstation/tasks/main.yml",
+      "category": "configuration",
+      "tags": [
+        "workstation",
+        "neovim"
+      ],
+      "provider": "configured private repo",
+      "version": "configured ref",
+      "activation": "nvim",
+      "check": "Check configured repo and Lazy lock restore.",
+      "status": "mapped"
+    },
+    {
+      "id": "tpm",
+      "pop": "ansible/roles/workstation/tasks/main.yml",
+      "category": "configuration",
+      "tags": [
+        "workstation",
+        "tmux"
+      ],
+      "provider": "upstream git",
+      "version": "e261deb1b47614eed3400089ce7197dc68acc4eb",
+      "activation": "always",
+      "check": "Verify TPM HEAD and configured tmux plugins.",
+      "status": "mapped"
+    },
+    {
+      "id": "kicad-python",
+      "pop": "ansible/roles/desktop_apps/tasks/apt_apps.yml",
+      "category": "configuration",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "kicad"
+      ],
+      "provider": "uv venv",
+      "version": "0.9.3",
+      "activation": "always",
+      "check": "Import kicad in pinned venv and connect to KiCad IPC.",
+      "status": "mapped"
+    },
+    {
+      "id": "kicad-python-runtime",
+      "pop": "ansible/roles/desktop_apps/tasks/apt_apps.yml",
+      "category": "plumbing",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "kicad"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "Install the pinned client and its dependency wheels in the Fedora Python 3.14 venv.",
+      "status": "mapped",
+      "packages": [
+        "python3.14"
+      ]
+    },
+    {
+      "id": "journal",
+      "pop": "resources/systemd/journald.conf",
+      "category": "configuration",
+      "tags": [
+        "system"
+      ],
+      "provider": "journald drop-in",
+      "version": "same settings",
+      "activation": "always",
+      "check": "systemd-analyze cat-config systemd/journald.conf",
+      "status": "mapped"
+    },
+    {
+      "id": "nvme-rule",
+      "pop": "resources/udev/99-samsung-970-evo-nvme.rules",
+      "category": "configuration",
+      "tags": [
+        "system"
+      ],
+      "provider": "udev drop-in",
+      "version": "same rule",
+      "activation": "nvme",
+      "check": "Verify only matching Samsung drive gets settings.",
+      "status": "mapped"
+    },
+    {
+      "id": "saleae-rule",
+      "pop": "resources/udev/99-SaleaeLogic.rules",
+      "category": "configuration",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "saleae"
+      ],
+      "provider": "Fedora udev drop-in with an active-seat ACL",
+      "version": "same Saleae USB IDs",
+      "activation": "always",
+      "check": "Plug in Saleae and verify access as user.",
+      "status": "mapped"
+    },
+    {
+      "id": "cosmic-pdf",
+      "pop": "ansible/roles/desktop_apps/tasks/pdf_thumbnailer.yml",
+      "category": "configuration",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "pdf_thumbnailer"
+      ],
+      "provider": "per-user Poppler thumbnailer",
+      "version": "same wrapper",
+      "activation": "cosmic_files",
+      "check": "PDF thumbnail appears in installed COSMIC Files.",
+      "status": "mapped"
+    },
+    {
+      "id": "podman-search",
+      "pop": "ansible/roles/containers/tasks/main.yml",
+      "category": "configuration",
+      "tags": [
+        "containers",
+        "podman"
+      ],
+      "provider": "registries.conf.d and sub-ID preflight",
+      "version": "same unqualified search order",
+      "activation": "always",
+      "check": "podman info --format {{.Host.Security.Rootless}}",
+      "status": "mapped"
+    },
+    {
+      "id": "shell-completions",
+      "pop": "ansible/tasks/completions.yml",
+      "category": "configuration",
+      "tags": [
+        "ai_agents",
+        "workstation",
+        "completions"
+      ],
+      "provider": "upstream CLI completion generators",
+      "version": "installed CLI versions",
+      "activation": "always",
+      "check": "Check Bash, Fish and Zsh completions for installed CLIs.",
+      "status": "mapped"
+    },
+    {
+      "id": "herdr",
+      "pop": "ansible/playbook.yml",
+      "category": "configuration",
+      "tags": [
+        "ai_agents",
+        "workstation",
+        "herdr"
+      ],
+      "provider": "dotfiles-managed binary and release-matched integrations",
+      "version": "dotfiles pin",
+      "activation": "always",
+      "check": "herdr integration status",
+      "status": "mapped"
+    },
+    {
+      "id": "dotfiles",
+      "pop": "ansible/roles/workstation/tasks/main.yml",
+      "category": "configuration",
+      "tags": [
+        "workstation"
+      ],
+      "provider": "private chezmoi and Mise",
+      "version": "private lockfile",
+      "activation": "always",
+      "check": "Check chezmoi status and mise ls.",
+      "status": "mapped"
+    },
+    {
+      "id": "antigravity-guardrails",
+      "pop": "scripts/antigravity_permissions.py",
+      "category": "configuration",
+      "tags": [
+        "ai_agents",
+        "antigravity"
+      ],
+      "provider": "per-user settings merge",
+      "version": "same rules",
+      "activation": "always",
+      "check": "Run guardrail checker twice on test settings.",
+      "status": "mapped"
+    },
+    {
+      "id": "hibernation",
+      "pop": "scripts/configure_hibernation.py",
+      "category": "configuration",
+      "tags": [
+        "snapper",
+        "hibernation"
+      ],
+      "provider": "Fedora grubby + dracut, existing dedicated Btrfs swapfile",
+      "version": "Fedora BLS",
+      "activation": "hibernate",
+      "check": "Cold and warm boots then hibernate/resume on target.",
+      "status": "mapped"
+    },
+    {
+      "id": "snapper-rollback",
+      "pop": "ansible/roles/snapper/tasks/main.yml",
+      "category": "configuration",
+      "tags": [
+        "snapper",
+        "snapper_core"
+      ],
+      "provider": "Fedora alternate BLS entry to writable snapshot clone",
+      "version": "Fedora replacement for 04488f2350e8ec214277fe7de608492a9ee665a7",
+      "activation": "snapper",
+      "check": "Boot an alternate snapshot root after kernel update and confirm original entry still boots.",
+      "status": "mapped"
+    },
+    {
+      "id": "cubeide",
+      "pop": "install_stm32_cube_ide.sh",
+      "category": "software",
+      "tags": [
+        "stm32"
+      ],
+      "provider": "local checksum-gated upstream installer",
+      "version": "resources/st-installers.sha256",
+      "activation": "stm32",
+      "check": "Install from reviewed local asset and launch with test project.",
+      "status": "mapped"
+    },
+    {
+      "id": "cubemx",
+      "pop": "install_stm32_cube_mx.sh",
+      "category": "software",
+      "tags": [
+        "stm32"
+      ],
+      "provider": "local checksum-gated upstream installer",
+      "version": "resources/st-installers.sha256",
+      "activation": "stm32",
+      "check": "Install from reviewed local asset and launch with test project.",
+      "status": "mapped"
+    },
+    {
+      "id": "cubeprog",
+      "pop": "install_stm32_cube_prog.sh",
+      "category": "software",
+      "tags": [
+        "stm32"
+      ],
+      "provider": "local checksum-gated upstream installer",
+      "version": "resources/st-installers.sha256",
+      "activation": "stm32",
+      "check": "Install from reviewed local asset and launch with test project.",
+      "status": "mapped"
+    },
+    {
+      "id": "sw4stm32",
+      "pop": "install_sw4stm32.sh",
+      "category": "software",
+      "tags": [
+        "stm32"
+      ],
+      "provider": "local checksum-gated upstream installer",
+      "version": "resources/st-installers.sha256",
+      "activation": "stm32",
+      "check": "Install from reviewed local asset and launch with test project.",
+      "status": "mapped"
+    },
+    {
+      "id": "stlink-rules",
+      "pop": "ansible/roles/stm32/tasks/main.yml",
+      "category": "configuration",
+      "tags": [
+        "stm32"
+      ],
+      "provider": "four reviewed udev rules",
+      "version": "same rules",
+      "activation": "stm32",
+      "check": "Verify probe discovery with SELinux enforcing.",
+      "status": "mapped"
+    },
+    {
+      "id": "stm32-runtime",
+      "pop": "Fedora port runtime dependencies",
+      "category": "plumbing",
+      "tags": [
+        "stm32"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "stm32",
+      "check": "rpm -q libusb1 libxcrypt-compat ncurses-compat-libs dpkg desktop-file-utils python3-pillow",
+      "status": "mapped",
+      "packages": [
+        "libusb1",
+        "libxcrypt-compat",
+        "ncurses-compat-libs",
+        "dpkg",
+        "desktop-file-utils",
+        "python3-pillow"
+      ],
+      "detail": "The baseline installers already use their checksummed bundled JREs; no system Java is substituted."
+    },
+    {
+      "id": "synology-runtime",
+      "pop": "Fedora port runtime dependencies",
+      "category": "plumbing",
+      "tags": [
+        "synology_lab"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "synology_lab",
+      "check": "rpm -q binutils libxcrypt-compat libX11 libXext libXi libXrender libXcursor libXtst libXScrnSaver libxkbcommon-x11 libxcb nss libsecret openssl-libs fontconfig libglvnd-glx gtk2 glib2 xcb-util-cursor xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-wm",
+      "status": "mapped",
+      "packages": [
+        "binutils",
+        "libxcrypt-compat",
+        "libX11",
+        "libXext",
+        "libXi",
+        "libXrender",
+        "libXcursor",
+        "libXtst",
+        "libXScrnSaver",
+        "libxkbcommon-x11",
+        "libxcb",
+        "nss",
+        "libsecret",
+        "openssl-libs",
+        "fontconfig",
+        "libglvnd-glx",
+        "gtk2",
+        "glib2",
+        "xcb-util-cursor",
+        "xcb-util-image",
+        "xcb-util-keysyms",
+        "xcb-util-renderutil",
+        "xcb-util-wm"
+      ]
+    },
+    {
+      "id": "saleae-runtime",
+      "pop": "Fedora port runtime dependencies",
+      "category": "plumbing",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "saleae"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q fuse fuse-libs xorg-x11-server-Xwayland",
+      "status": "mapped",
+      "packages": [
+        "fuse",
+        "fuse-libs",
+        "xorg-x11-server-Xwayland"
+      ]
+    },
+    {
+      "id": "arduino-runtime",
+      "pop": "Fedora port runtime dependencies",
+      "category": "plumbing",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "arduino"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q alsa-lib gtk3 nss libXScrnSaver",
+      "status": "mapped",
+      "packages": [
+        "alsa-lib",
+        "gtk3",
+        "nss",
+        "libXScrnSaver"
+      ]
+    },
+    {
+      "id": "hibernate-runtime",
+      "pop": "Fedora port runtime dependencies",
+      "category": "plumbing",
+      "tags": [
+        "snapper",
+        "hibernation"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "hibernate",
+      "check": "rpm -q dracut grubby btrfs-progs policycoreutils",
+      "status": "mapped",
+      "packages": [
+        "dracut",
+        "grubby",
+        "btrfs-progs",
+        "policycoreutils"
+      ]
+    },
+    {
+      "id": "vscode_key",
+      "pop": "ansible/group_vars/all/downloads.yml#vscode_key",
+      "category": "plumbing",
+      "tags": [
+        "system"
+      ],
+      "provider": "verified vendor RPM key",
+      "version": "2026-10-13",
+      "activation": "always",
+      "check": "Verify restricted source or native signed RPM.",
+      "status": "mapped"
+    },
+    {
+      "id": "claude_code_key",
+      "pop": "ansible/group_vars/all/downloads.yml#claude_code_key",
+      "category": "plumbing",
+      "tags": [
+        "system"
+      ],
+      "provider": "verified vendor RPM key",
+      "version": "2026-10-14",
+      "activation": "always",
+      "check": "Verify restricted source or native signed RPM.",
+      "status": "mapped"
+    },
+    {
+      "id": "google_chrome_key",
+      "pop": "ansible/group_vars/all/downloads.yml#google_chrome_key",
+      "category": "plumbing",
+      "tags": [
+        "system"
+      ],
+      "provider": "verified vendor RPM key",
+      "version": "2026-10-31",
+      "activation": "always",
+      "check": "Verify restricted source or native signed RPM.",
+      "status": "mapped"
+    },
+    {
+      "id": "mozilla_key",
+      "pop": "ansible/group_vars/all/downloads.yml#mozilla_key",
+      "category": "plumbing",
+      "tags": [
+        "system"
+      ],
+      "provider": "replaced by Fedora signing key or Mozilla archive release key",
+      "version": "2026-10-13",
+      "activation": "always",
+      "check": "Verify restricted source or native signed RPM.",
+      "status": "deviation"
+    },
+    {
+      "id": "githubcli_key",
+      "pop": "ansible/group_vars/all/downloads.yml#githubcli_key",
+      "category": "plumbing",
+      "tags": [
+        "system"
+      ],
+      "provider": "replaced by Fedora signing key or Mozilla archive release key",
+      "version": "2026-10-28",
+      "activation": "always",
+      "check": "Verify restricted source or native signed RPM.",
+      "status": "deviation"
+    },
+    {
+      "id": "kicad_key",
+      "pop": "ansible/group_vars/all/downloads.yml#kicad_key",
+      "category": "plumbing",
+      "tags": [
+        "system"
+      ],
+      "provider": "replaced by Fedora signing key or Mozilla archive release key",
+      "version": "2026-11-13",
+      "activation": "always",
+      "check": "Verify restricted source or native signed RPM.",
+      "status": "deviation"
+    },
+    {
+      "id": "llvm_key",
+      "pop": "ansible/group_vars/all/downloads.yml#llvm_key",
+      "category": "plumbing",
+      "tags": [
+        "system"
+      ],
+      "provider": "replaced by Fedora signing key or Mozilla archive release key",
+      "version": "2026-11-11",
+      "activation": "always",
+      "check": "Verify restricted source or native signed RPM.",
+      "status": "deviation"
+    },
+    {
+      "id": "apt-origin-plumbing",
+      "pop": "ansible/roles/apt_origin_pin/tasks/main.yml",
+      "category": "plumbing",
+      "tags": [
+        "system"
+      ],
+      "provider": "DNF5 repository includepkgs",
+      "version": "n/a",
+      "activation": "always",
+      "check": "Assert exact vendor package allowlists.",
+      "status": "deviation"
+    },
+    {
+      "id": "MISE_VERSION",
+      "pop": "bootstrap.sh#MISE_VERSION",
+      "category": "workflow",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "checksummed upstream or pinned UV tool install",
+      "version": "v2026.12.0",
+      "activation": "always",
+      "check": "Run the tool with --version.",
+      "status": "mapped"
+    },
+    {
+      "id": "UV_VERSION",
+      "pop": "bootstrap.sh#UV_VERSION",
+      "category": "workflow",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "checksummed upstream or pinned UV tool install",
+      "version": "0.13.12",
+      "activation": "always",
+      "check": "Run the tool with --version.",
+      "status": "mapped"
+    },
+    {
+      "id": "ANSIBLE_CORE_VERSION",
+      "pop": "bootstrap.sh#ANSIBLE_CORE_VERSION",
+      "category": "workflow",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "checksummed upstream or pinned UV tool install",
+      "version": "2.22.1",
+      "activation": "always",
+      "check": "Run the tool with --version.",
+      "status": "mapped"
+    },
+    {
+      "id": "ANSIBLE_LINT_VERSION",
+      "pop": "bootstrap.sh#ANSIBLE_LINT_VERSION",
+      "category": "workflow",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "checksummed upstream or pinned UV tool install",
+      "version": "26.11.1",
+      "activation": "always",
+      "check": "Run the tool with --version.",
+      "status": "mapped"
+    },
+    {
+      "id": "bootstrap:ca-certificates",
+      "pop": "bootstrap.sh#install_apt_prereqs",
+      "category": "plumbing",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q ca-certificates",
+      "status": "mapped",
+      "packages": [
+        "ca-certificates"
+      ]
+    },
+    {
+      "id": "bootstrap:curl",
+      "pop": "bootstrap.sh#install_apt_prereqs",
+      "category": "plumbing",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q curl",
+      "status": "mapped",
+      "packages": [
+        "curl"
+      ]
+    },
+    {
+      "id": "bootstrap:git",
+      "pop": "bootstrap.sh#install_apt_prereqs",
+      "category": "plumbing",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q git",
+      "status": "mapped",
+      "packages": [
+        "git"
+      ]
+    },
+    {
+      "id": "bootstrap:gnupg2",
+      "pop": "bootstrap.sh#install_apt_prereqs",
+      "category": "plumbing",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q gnupg2",
+      "status": "mapped",
+      "packages": [
+        "gnupg2"
+      ]
+    },
+    {
+      "id": "bootstrap:tar",
+      "pop": "bootstrap.sh#install_apt_prereqs",
+      "category": "plumbing",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q tar",
+      "status": "mapped",
+      "packages": [
+        "tar"
+      ]
+    },
+    {
+      "id": "bootstrap:xz",
+      "pop": "bootstrap.sh#install_apt_prereqs",
+      "category": "plumbing",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q xz",
+      "status": "mapped",
+      "packages": [
+        "xz"
+      ]
+    },
+    {
+      "id": "bootstrap:python3",
+      "pop": "bootstrap.sh#install_apt_prereqs",
+      "category": "plumbing",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q python3",
+      "status": "mapped",
+      "packages": [
+        "python3"
+      ]
+    },
+    {
+      "id": "bootstrap:python3-pyyaml",
+      "pop": "bootstrap.sh#install_apt_prereqs",
+      "category": "plumbing",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q python3-pyyaml",
+      "status": "mapped",
+      "packages": [
+        "python3-pyyaml"
+      ]
+    },
+    {
+      "id": "bootstrap:age",
+      "pop": "bootstrap.sh#install_apt_prereqs",
+      "category": "plumbing",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q age",
+      "status": "mapped",
+      "packages": [
+        "age"
+      ]
+    },
+    {
+      "id": "bootstrap:dnf5",
+      "pop": "bootstrap.sh#install_apt_prereqs",
+      "category": "plumbing",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q dnf5",
+      "status": "mapped",
+      "packages": [
+        "dnf5"
+      ]
+    },
+    {
+      "id": "bootstrap:python3-libdnf5",
+      "pop": "bootstrap.sh#install_apt_prereqs",
+      "category": "plumbing",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q python3-libdnf5",
+      "status": "mapped",
+      "packages": [
+        "python3-libdnf5"
+      ]
+    },
+    {
+      "id": "community.general",
+      "pop": "ansible/requirements.yml",
+      "category": "workflow",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "Ansible Galaxy",
+      "version": "14.1.0",
+      "activation": "always",
+      "check": "ansible-galaxy collection list community.general",
+      "status": "mapped"
+    },
+    {
+      "id": "ansible.posix",
+      "pop": "ansible/requirements.yml",
+      "category": "workflow",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "Ansible Galaxy",
+      "version": "2.2.2",
+      "activation": "always",
+      "check": "ansible-galaxy collection list ansible.posix",
+      "status": "mapped"
+    },
+    {
+      "id": "chezmoi-bootstrap",
+      "pop": "ansible/group_vars/all/00-defaults.yml#chezmoi_bootstrap_version",
+      "category": "workflow",
+      "tags": [
+        "workstation"
+      ],
+      "provider": "UV/Mise workflow",
+      "version": "v2.74.2",
+      "activation": "always",
+      "check": "Verify auth bootstrap reports pinned Chezmoi.",
+      "status": "mapped"
+    },
+    {
+      "id": "bootstrap:which",
+      "pop": "Fedora bootstrap runtime dependencies",
+      "category": "plumbing",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q which",
+      "status": "mapped",
+      "packages": [
+        "which"
+      ]
+    },
+    {
+      "id": "bootstrap:util-linux",
+      "pop": "Fedora bootstrap runtime dependencies",
+      "category": "plumbing",
+      "tags": [
+        "bootstrap"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "rpm -q util-linux",
+      "status": "mapped",
+      "packages": [
+        "util-linux"
+      ]
+    },
+    {
+      "id": "dropbox_fedora",
+      "pop": "ansible/roles/desktop_apps/tasks/apt_apps.yml",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages",
+        "dropbox"
+      ],
+      "provider": "signed Fedora Dropbox package data",
+      "version": "2026.09.28-1.fc44",
+      "activation": "dropbox_standalone",
+      "check": "Link test account and sync without introducing Nautilus.",
+      "status": "mapped",
+      "pin": "dropbox_fedora"
+    },
+    {
+      "id": "dropbox-standalone-runtime",
+      "pop": "ansible/roles/desktop_apps/tasks/apt_apps.yml",
+      "category": "software",
+      "tags": [
+        "desktop_apps",
+        "desktop_gui",
+        "desktop_packages",
+        "dropbox"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "dropbox_standalone",
+      "check": "Link test account and sync without introducing Nautilus.",
+      "status": "mapped",
+      "packages": [
+        "cpio",
+        "rpm",
+        "python3-gobject",
+        "gtk3",
+        "libX11",
+        "libXext",
+        "libXrender",
+        "libXi",
+        "libxcb",
+        "glib2",
+        "libglvnd-glx",
+        "nss",
+        "cups-libs"
+      ]
+    },
+    {
+      "id": "podman-fedora-runtime",
+      "pop": "ansible/roles/containers/tasks/main.yml",
+      "category": "plumbing",
+      "tags": [
+        "containers",
+        "podman"
+      ],
+      "provider": "rpm:fedora",
+      "version": "Fedora 45 current",
+      "activation": "always",
+      "check": "podman info --format {{.Host.Security.Rootless}} and podman run with default network/storage.",
+      "status": "mapped",
+      "packages": [
+        "fuse-overlayfs",
+        "passt"
+      ],
+      "detail": "Install Fedora rootless network and storage helpers explicitly since weak dependencies are disabled."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "riscv64-binutils": {
+    "archive": "pool/universe/b/binutils-riscv64-unknown-elf/binutils-riscv64-unknown-elf_2.45.50.20251209-1ubuntu1+7build1_amd64.deb",
+    "sha256": "bfab55db7724fa71941ac90981f444dee5aaa0942ef8332650a5009e6d61e999",
+    "version": "2.45.50.20251209",
+    "release": "1ubuntu1.7build1.1.fc45",
+    "arch": "x86_64",
+    "summary": "GNU Binutils for the bare-metal riscv64-unknown-elf target",
+    "license": "GPL-3.0-or-later",
+    "native": ["glibc", "libzstd", "zlib-ng-compat"],
+    "local": [],
+    "dirs": ["usr/lib/riscv64-unknown-elf", "usr/share/doc/binutils-riscv64-unknown-elf"],
+    "exact": [],
+    "prefixes": ["usr/bin/riscv64-unknown-elf-", "usr/lib/riscv64-unknown-elf/", "usr/share/doc/binutils-riscv64-unknown-elf/", "usr/share/man/man1/riscv64-unknown-elf-"]
+  },
+  "riscv64-gcc": {
+    "archive": "pool/universe/g/gcc-riscv64-unknown-elf/gcc-riscv64-unknown-elf_14.2.0+19_amd64.deb",
+    "sha256": "6f68c9033163173f1872be0a9aed0e0d508bf83910fcccb20a665c3ba2635555",
+    "version": "14.2.0",
+    "release": "19.1.fc45",
+    "arch": "x86_64",
+    "summary": "GNU GCC for the bare-metal riscv64-unknown-elf target",
+    "license": "GPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND MIT",
+    "native": ["glibc", "libgcc", "gmp", "libmpc", "mpfr", "libstdc++", "zlib-ng-compat"],
+    "build": ["patchelf"],
+    "isl": {
+      "archive": "pool/main/i/isl/libisl23_0.27-1build1_amd64.deb",
+      "sha256": "02ea5de2ab6ddba978606ad58647bf6371ea68c0ed63aa5d6d0d3b8c1fe77ea3",
+      "exact": ["usr/lib/x86_64-linux-gnu/libisl.so.23", "usr/lib/x86_64-linux-gnu/libisl.so.23.4.0"],
+      "prefixes": ["usr/share/doc/libisl23/"],
+      "ignore": ["usr/share/gdb/auto-load/usr/lib/x86_64-linux-gnu/libisl.so.23.4.0-gdb.py"]
+    },
+    "local": ["riscv64-binutils"],
+    "dirs": ["usr/lib/gcc/riscv64-unknown-elf", "usr/share/doc/gcc-riscv64-unknown-elf"],
+    "exact": [],
+    "prefixes": ["usr/bin/riscv64-unknown-elf-", "usr/lib/gcc/riscv64-unknown-elf/", "usr/share/doc/gcc-riscv64-unknown-elf/"]
+  },
+  "riscv64-picolibc": {
+    "archive": "pool/universe/p/picolibc/picolibc-riscv64-unknown-elf_1.8.10-3_all.deb",
+    "sha256": "7d8a106c0786c7da01f6aa06643dccf0d813e2b06f60ef8edea053694d8fcb4a",
+    "version": "1.8.10",
+    "release": "3.1.fc45",
+    "arch": "noarch",
+    "summary": "Picolibc for the bare-metal riscv64-unknown-elf target",
+    "license": "BSD-2-Clause AND BSD-3-Clause AND MIT",
+    "native": [],
+    "local": ["riscv64-gcc"],
+    "dirs": ["usr/lib/picolibc/riscv64-unknown-elf", "usr/share/doc/picolibc-riscv64-unknown-elf"],
+    "exact": [],
+    "prefixes": ["usr/lib/picolibc/riscv64-unknown-elf/", "usr/share/doc/picolibc-riscv64-unknown-elf/"]
+  },
+  "avr-gdb": {
+    "origin": "gnu",
+    "archive": "gdb/gdb-15.1.tar.xz",
+    "sha256": "38254eacd4572134bca9c5a5aa4d4ca564cbbd30c369d881f733fb6b903354f2",
+    "version": "15.1",
+    "release": "1.fc45",
+    "arch": "x86_64",
+    "summary": "GNU debugger and simulator for AVR",
+    "license": "GPL-3.0-or-later",
+    "native": ["glibc", "expat", "libgcc", "gmp", "mpfr", "ncurses-libs", "python3.14-libs", "libstdc++", "xxhash-libs"],
+    "build": ["bison", "expat-devel", "flex", "gcc-c++", "gmp-devel", "make", "mpfr-devel", "ncurses-devel", "python3.14-devel", "texinfo", "zlib-ng-compat-devel"],
+    "local": [],
+    "dirs": ["usr/share/avr-gdb", "usr/share/licenses/fedora-workstation-avr-gdb"]
+  },
+  "snapper-gui": {
+    "archive": "pool/universe/s/snapper-gui/snapper-gui_0git.960a94834f-8_all.deb",
+    "sha256": "4c720e4eb598ebdb95e633b67123a9b86f6822295bc688c5e2538da84caeffaa",
+    "version": "0.1",
+    "release": "0.git960a94834f.8.2.fc45",
+    "arch": "noarch",
+    "summary": "GTK GUI for managing Snapper snapshots",
+    "license": "GPL-2.0-or-later",
+    "native": ["python3", "python3-dbus", "python3-gobject", "gobject-introspection", "gtk3", "gtksourceview3", "snapper", "xdg-utils"],
+    "build": ["desktop-file-utils", "patch"],
+    "local": [],
+    "dirs": ["usr/share/doc/snapper-gui"],
+    "exact": ["usr/bin/snapper-gui", "usr/share/applications/snapper-gui.desktop"],
+    "prefixes": ["usr/lib/python3/dist-packages/snappergui/", "usr/lib/python3/dist-packages/snappergui-0.1.egg-info/", "usr/share/doc/snapper-gui/"]
+  }
+}

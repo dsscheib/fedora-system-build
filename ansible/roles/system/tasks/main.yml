@@ -1,0 +1,38 @@
+---
+- name: Ensure journald drop-in directory exists
+  ansible.builtin.file:
+    path: /etc/systemd/journald.conf.d
+    state: directory
+    mode: "0755"
+  become: true
+
+- name: Install the Pop workstation journald settings
+  ansible.builtin.copy:
+    src: "{{ repo_root }}/resources/systemd/journald.conf"
+    dest: /etc/systemd/journald.conf.d/60-fedora-workstation.conf
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  notify: Restart journald
+  when: not ansible_check_mode or '/etc/systemd/journald.conf.d' is directory
+
+- name: Install optional Samsung drive rule
+  ansible.builtin.copy:
+    src: "{{ repo_root }}/resources/udev/99-samsung-970-evo-nvme.rules"
+    dest: /etc/udev/rules.d/99-samsung-970-evo-nvme.rules
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  notify: Reload workstation udev rules
+  when: install_samsung_970_evo_nvme_rule | bool
+
+- name: Enable and start systemd-oomd without changing firewall state
+  ansible.builtin.systemd_service:
+    name: systemd-oomd.service
+    enabled: true
+    state: started
+  become: true
+  when: fedora_systemd_booted and not ansible_check_mode
+  tags: systemd_live

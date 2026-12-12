@@ -1,0 +1,13 @@
+---
+- name: Restart journald
+  ansible.builtin.systemd_service:
+    name: systemd-journald.service
+    state: restarted
+  become: true
+  when: fedora_systemd_booted and not ansible_check_mode
+
+- name: Reload workstation udev rules
+  ansible.builtin.command: udevadm control --reload-rules
+  changed_when: true
+  become: true
+  when: "'/run/udev/control' is exists"

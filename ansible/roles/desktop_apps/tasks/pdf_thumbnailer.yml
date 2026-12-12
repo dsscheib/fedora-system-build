@@ -1,0 +1,20 @@
+---
+- name: Install pdftoppm wrapper script for PDF thumbnails
+  ansible.builtin.copy:
+    content: |
+      #!/bin/sh
+      exec pdftoppm -png -singlefile -cropbox -f 1 -l 1 -scale-to "$1" "$2" > "$3"
+    dest: "{{ workstation_local_bin }}/pdf-thumbnailer"
+    mode: "0755"
+  when: not ansible_check_mode or workstation_local_bin is directory
+
+- name: Register poppler PDF thumbnailer for desktop file managers
+  ansible.builtin.copy:
+    content: |
+      [Thumbnailer Entry]
+      TryExec={{ workstation_local_bin }}/pdf-thumbnailer
+      Exec={{ workstation_local_bin }}/pdf-thumbnailer %s %i %o
+      MimeType=application/pdf;application/x-pdf;
+    dest: "{{ workstation_home }}/.local/share/thumbnailers/pdf-poppler.thumbnailer"
+    mode: "0644"
+  when: not ansible_check_mode or (workstation_home ~ '/.local/share/thumbnailers') is directory

@@ -1,0 +1,13 @@
+---
+# Copy to local.yml in this directory. Keep credentials out of this file.
+# dotfiles_repo: "https://github.com/example/private-dotfiles.git"
+# nvim_config_repo: "https://github.com/example/astronvim.git"
+# nvim_config_ref: ""
+# install_dropbox: false
+# install_appimagelauncher: false
+# install_samsung_970_evo_nvme_rule: false
+# install_cosmic_swipe: false
+# enable_snapper: true
+# enable_hibernation: false
+# hibernate_swapfile: "/swap/hibernate.swap"
+# stm32_tools: [cubeide, cubemx, cubeprog, sw4stm32]

@@ -1,0 +1,66 @@
+---
+- name: Install the shared Firefox policies in their system location
+  tags: firefox
+  block:
+    - name: Ensure system policy directory exists
+      ansible.builtin.file:
+        path: /etc/firefox/policies
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+      become: true
+    - name: Write the baseline privacy policies
+      ansible.builtin.copy:
+        content: "{{ {'policies': firefox_policies} | to_nice_json }}\n"
+        dest: /etc/firefox/policies/policies.json
+        owner: root
+        group: root
+        mode: "0644"
+      become: true
+      when: not ansible_check_mode or '/etc/firefox/policies' is directory
+
+- name: Install Firefox Developer Edition side by side
+  tags: firefox
+  vars:
+    developer_root: "{{ workstation_home }}/Applications/.firefox-developer-edition"
+    developer_binary: "{{ developer_root }}/current/firefox/firefox"
+  block:
+    - name: Stage Mozilla's verified Developer Edition archive
+      ansible.builtin.command:
+        argv: >-
+          {{ ['/usr/bin/python3', repo_root ~ '/scripts/vendor_assets.py',
+              'developer', developer_root] + (['--check'] if ansible_check_mode else []) }}
+      check_mode: false
+      register: developer_install
+      changed_when: >-
+        developer_install.stdout is match('^Changed') or
+        (ansible_check_mode and developer_install.stdout.endswith(': no'))
+
+    - name: Ensure Developer Edition also has the same local policy fallback
+      ansible.builtin.file:
+        path: "{{ developer_root }}/current/firefox/distribution"
+        state: directory
+        mode: "0755"
+      when: not ansible_check_mode or developer_binary is file
+
+    - name: Install matching Developer Edition distribution policies
+      ansible.builtin.copy:
+        content: "{{ {'policies': firefox_policies} | to_nice_json }}\n"
+        dest: "{{ developer_root }}/current/firefox/distribution/policies.json"
+        mode: "0644"
+      when: not ansible_check_mode or (developer_root ~ '/current/firefox/distribution') is directory
+
+    - name: Configure Developer Edition per-user launcher
+      ansible.builtin.copy:
+        dest: "{{ workstation_home }}/.local/share/applications/fedora-workstation-firefox-developer.desktop"
+        mode: "0644"
+        content: |
+          [Desktop Entry]
+          Type=Application
+          Name=Firefox Developer Edition
+          Exec="{{ developer_binary }}" %u
+          Icon={{ developer_root }}/current/firefox/browser/chrome/icons/default/default128.png
+          Terminal=false
+          Categories=Network;WebBrowser;
+      when: not ansible_check_mode or (workstation_home ~ '/.local/share/applications') is directory

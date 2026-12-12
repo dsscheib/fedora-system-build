@@ -1,0 +1,57 @@
+---
+- name: Check which local builds are missing or have a different version
+  ansible.builtin.command:
+    argv: >-
+      {{ ['/usr/bin/python3', repo_root ~ '/scripts/local_rpms.py', 'installed'] + fedora_parity.local_rpms }}
+  check_mode: false
+  changed_when: false
+  register: local_rpm_query
+
+- name: Preview building the missing checksummed compatibility RPMs
+  ansible.builtin.debug:
+    var: local_rpm_pending
+  vars:
+    local_rpm_pending: "{{ local_rpm_query.stdout | from_json }}"
+  when: ansible_check_mode and local_rpm_pending | length > 0
+
+- name: Install the private local builds in an offline DNF transaction
+  vars:
+    local_rpm_pending: "{{ local_rpm_query.stdout | from_json }}"
+  when: not ansible_check_mode and local_rpm_pending | length > 0
+  block:
+    - name: Create an unprivileged workspace for the RPM build
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: fedora-workstation-rpms-
+      register: local_rpm_workspace
+
+    - name: Build each exact RPM after verifying its pinned source
+      ansible.builtin.command:
+        argv: >-
+          {{ ['/usr/bin/python3', repo_root ~ '/scripts/local_rpms.py', 'build'] + local_rpm_pending +
+             ['--output', local_rpm_workspace.path] }}
+      register: local_rpm_build
+      changed_when: false
+
+    - name: Install only the locally built RPM files with all remote sources disabled
+      ansible.builtin.dnf5:
+        name: "{{ local_rpm_build.stdout | from_json }}"
+        state: present
+        disablerepo: ['*']
+        disable_gpg_check: true
+        allow_downgrade: true
+      become: true
+
+    - name: Verify installed local RPM names and versions
+      ansible.builtin.command:
+        argv: >-
+          {{ ['/usr/bin/python3', repo_root ~ '/scripts/local_rpms.py', 'installed'] + local_rpm_pending }}
+      register: local_rpm_verified
+      changed_when: false
+      failed_when: local_rpm_verified.rc != 0 or (local_rpm_verified.stdout | from_json | length > 0)
+  always:
+    - name: Remove only the local RPM build's disposable workspace
+      ansible.builtin.file:
+        path: "{{ local_rpm_workspace.path }}"
+        state: absent
+      when: local_rpm_workspace.path is defined

@@ -1,0 +1,106 @@
+---
+# Local overrides belong in this directory in gitignored local.yml.
+workstation_user: "{{ ansible_facts['user_id'] }}"
+
+workstation_home: "{{ ansible_facts['user_dir'] }}"
+
+workstation_local_bin: "{{ workstation_home }}/.local/bin"
+
+repo_root: "{{ playbook_dir | dirname }}"
+
+workstation_system_path: "{{ lookup('ansible.builtin.env', 'PATH', default='/usr/bin:/bin') }}"
+
+workstation_path: "{{ workstation_local_bin }}:{{ workstation_home }}/.local/share/mise/shims:{{ workstation_system_path }}"
+
+workstation_nvim_restored_file: "{{ workstation_home }}/.local/state/fedora-workstation/nvim-restored-lazy-lock.sha256"
+
+chezmoi_bootstrap_version: "v2.74.2"
+
+install_samsung_970_evo_nvme_rule: false
+
+kicad_python_version: "0.9.3"
+
+pynvim_version: "0.6.0"
+
+tpm_commit: "e261deb1b47614eed3400089ce7197dc68acc4eb"
+
+dotfiles_repo: ""
+
+nvim_config_repo: ""
+
+nvim_config_ref: ""
+
+install_dropbox: true
+
+install_appimagelauncher: false
+
+firefox_policies:
+  DisableAppUpdate: true
+  DisableTelemetry: true
+  DisableFirefoxStudies: true
+  EnableTrackingProtection:     # Strict: also blocks cross-site cookies, fingerprinters, cryptominers
+    Value: true
+    Category: strict
+  HttpsOnlyMode: enabled        # on by default; local addresses such as localhost are not upgraded
+  DNSOverHTTPS:                 # Firefox's default provider; falls back to system DNS if it fails
+    Enabled: true
+    Fallback: true
+  NetworkPrediction: false      # no DNS prefetching of links on the page
+  FirefoxHome:
+    SponsoredTopSites: false
+    SponsoredStories: false
+    SponsoredPocket: false      # older name for SponsoredStories
+    Stories: false
+  FirefoxSuggest:
+    SponsoredSuggestions: false
+    ImproveSuggest: false       # don't send what you type in the address bar to Mozilla
+  UserMessaging:
+    ExtensionRecommendations: false
+    FeatureRecommendations: false
+    MoreFromMozilla: false
+    SkipOnboarding: true
+  Preferences:
+    privacy.globalprivacycontrol.enabled:   # tell sites not to sell or share your data
+      Value: true
+      Status: locked
+  ExtensionSettings:
+    uBlock0@raymondhill.net:    # uBlock Origin: blocks ads and trackers
+      installation_mode: normal_installed
+      install_url: https://addons.mozilla.org/firefox/downloads/latest/uBlock0@raymondhill.net/latest.xpi
+      private_browsing: true
+
+stm32_tools:
+  - cubeide
+  - cubemx
+  - cubeprog
+  - sw4stm32
+
+herdr_skill_dirs:
+  - "{{ workstation_home }}/.agents/skills"
+  - "{{ workstation_home }}/.claude/skills"
+  - "{{ workstation_home }}/.gemini/config/skills"
+
+herdr_agent_integrations:
+  - cli: claude
+    target: claude
+  - cli: codex
+    target: codex
+  - cli: copilot
+    target: copilot
+  - cli: agy
+    target: antigravity-cli
+
+enable_snapper: true
+
+enable_hibernation: false
+
+podman_search_registries:
+  - docker.io
+
+flatpak_apps:
+  - org.freecad.FreeCAD
+  - com.orcaslicer.OrcaSlicer
+
+# Pop policies are used unchanged. Developer Edition updates via the signed installer.
+install_cosmic_swipe: false
+hibernate_swapfile: ""

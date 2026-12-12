@@ -1,0 +1,3 @@
+# One pair per DNF5 transaction. tmp.* lives only in this libdnf5 action context.
+pre_transaction::::/usr/bin/sh -c echo\ "tmp.workstation_snapper_pre=$(/usr/bin/snapper\ --config\ root\ create\ --type\ pre\ --print-number\ --cleanup-algorithm\ number\ --description\ DNF5)"
+post_transaction::::/usr/bin/sh -c case\ "${tmp.workstation_snapper_pre}"\ in\ ''|*[!0-9]*)\ exit\ 0;;\ esac;\ /usr/bin/snapper\ --config\ root\ create\ --type\ post\ --pre-number\ "${tmp.workstation_snapper_pre}"\ --cleanup-algorithm\ number\ --description\ DNF5

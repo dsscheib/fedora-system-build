@@ -1,0 +1,13 @@
+---
+- name: Reload stm32 udev rules
+  ansible.builtin.command:
+    argv:
+      - udevadm
+      - control
+      - --reload-rules
+  changed_when: true
+  become: true
+  when:
+    - ansible_facts['service_mgr'] == 'systemd'
+    # udevd must be running: a container can look like systemd without it.
+    - "'/run/udev/control' is exists"

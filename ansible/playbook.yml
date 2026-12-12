@@ -1,0 +1,86 @@
+---
+- name: Configure a traditional Fedora 45 workstation
+  hosts: localhost
+  gather_facts: true
+  gather_subset: [all, '!env']
+  module_defaults:
+    ansible.builtin.dnf5:
+      disable_gpg_check: false
+      install_weak_deps: false
+      allowerasing: false
+      skip_broken: false
+  pre_tasks:
+    - ansible.builtin.import_tasks: tasks/preflight.yml
+      tags: always
+
+    - ansible.builtin.import_tasks: tasks/stm32_preflight.yml
+      tags: [never, stm32]
+
+  tasks:
+    - ansible.builtin.import_role:
+        name: snapper
+      tags: [snapper, snapper_core]
+      when: fedora_snapper_ready
+
+    - name: Install the scoped, resolved RPM transaction
+      ansible.builtin.import_tasks: tasks/packages.yml
+      tags: always
+
+    - name: Configure opt-in Fedora hibernation
+      ansible.builtin.command:
+        argv: [/usr/bin/python3, "{{ repo_root }}/scripts/fedora_boot.py", hibernate, --swapfile, "{{ hibernate_swapfile }}"]
+      become: true
+      register: fedora_hibernate
+      changed_when: "'Hibernation changed' in fedora_hibernate.stdout"
+      when: fedora_hibernate_selected and not ansible_check_mode
+      tags: [snapper, hibernation]
+
+    - name: Create required per-user directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - "{{ workstation_local_bin }}"
+        - "{{ workstation_home }}/Applications"
+        - "{{ workstation_home }}/.local/share/applications"
+      tags: [browsers, firefox, desktop_apps, desktop_gui, arduino, saleae, hyper_backup, ai_agents, antigravity, workstation, desktop_packages, dropbox]
+
+    - ansible.builtin.import_role:
+        name: system
+      tags: system
+
+    - ansible.builtin.import_role:
+        name: containers
+      tags: [containers, podman]
+
+    - ansible.builtin.import_role:
+        name: browsers
+      tags: [browsers]
+
+    - ansible.builtin.import_role:
+        name: desktop_apps
+      tags: [desktop_apps, desktop_gui]
+
+    - ansible.builtin.import_role:
+        name: ai_agents
+      tags: ai_agents
+
+    - ansible.builtin.import_role:
+        name: workstation
+      tags: workstation
+
+    - ansible.builtin.import_role:
+        name: stm32
+      tags: [never, stm32]
+      when: stm32_assets_ready | default(false)
+
+    - ansible.builtin.import_tasks: tasks/synology_lab.yml
+      tags: [never, synology_lab]
+
+  post_tasks:
+    - ansible.builtin.import_tasks: tasks/completions.yml
+      tags: [ai_agents, completions, workstation]
+
+    - ansible.builtin.import_tasks: tasks/herdr.yml
+      tags: [ai_agents, herdr, workstation]

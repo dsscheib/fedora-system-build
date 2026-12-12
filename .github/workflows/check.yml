@@ -1,0 +1,22 @@
+name: Fedora checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  fedora-container:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check syntax, unit tests, DNF5 resolution and scoped idempotence
+        run: |
+          docker run --rm --volume "$PWD:/work:ro" registry.fedoraproject.org/fedora:45             bash -e -c '
+              dnf5 -qy --setopt=install_weak_deps=False install shellcheck python3-pyyaml binutils >/dev/null
+              /work/tests/fedora_container.sh
+              /usr/bin/python3 -m unittest discover -s /work/tests -v
+              cd /work
+              shellcheck -x ./*.sh scripts/*.sh tests/*.sh
+            '

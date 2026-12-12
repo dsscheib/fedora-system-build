@@ -1,0 +1,110 @@
+---
+- name: Set JetBrainsMono font version directory facts
+  ansible.builtin.set_fact:
+    desktop_apps_font_versions_dir: "{{ workstation_home }}/.local/share/fonts/.JetBrainsMono.versions"
+    desktop_apps_font_version_dir: "{{ workstation_home }}/.local/share/fonts/.JetBrainsMono.versions/{{ pinned_downloads.font.version }}"
+
+- name: Ensure JetBrainsMono versions directory exists
+  ansible.builtin.file:
+    path: "{{ desktop_apps_font_versions_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Check whether pinned JetBrainsMono version directory exists
+  ansible.builtin.stat:
+    path: "{{ desktop_apps_font_version_dir }}"
+  register: desktop_apps_font_stat
+
+- name: Check whether JetBrainsMono version directory contains TTF files
+  ansible.builtin.find:
+    paths: "{{ desktop_apps_font_version_dir }}"
+    patterns: "*.ttf"
+    recurse: true
+  register: desktop_apps_font_existing_ttfs
+  when: desktop_apps_font_stat.stat.exists
+
+- name: Download and extract pinned JetBrainsMono Nerd Font
+  when:
+    - >-
+      not desktop_apps_font_stat.stat.exists
+      or (desktop_apps_font_existing_ttfs.matched | default(0)) == 0
+    - not ansible_check_mode
+  block:
+    - name: Create temporary workspace for JetBrainsMono download
+      ansible.builtin.tempfile:
+        path: "{{ desktop_apps_font_versions_dir }}"
+        state: directory
+        prefix: .tmp-pop-font-
+      register: desktop_apps_font_tmpdir
+
+    - name: Download verified JetBrainsMono Nerd Font archive
+      ansible.builtin.get_url:
+        url: "{{ pinned_downloads.font.url }}"
+        dest: "{{ desktop_apps_font_tmpdir.path }}/JetBrainsMono.zip"
+        checksum: "sha256:{{ pinned_downloads.font.sha256 }}"
+        mode: "0644"
+
+    - name: Extract JetBrainsMono Nerd Font archive safely
+      ansible.builtin.command:
+        argv:
+          - python3
+          - "{{ repo_root }}/scripts/st_assets.py"
+          - zip
+          - "{{ desktop_apps_font_tmpdir.path }}/JetBrainsMono.zip"
+          - "{{ desktop_apps_font_tmpdir.path }}/extracted"
+      changed_when: true
+
+    - name: Verify JetBrainsMono archive contains TTF files
+      ansible.builtin.find:
+        paths: "{{ desktop_apps_font_tmpdir.path }}/extracted"
+        patterns: "*.ttf"
+        recurse: true
+      register: desktop_apps_font_ttfs
+      failed_when: desktop_apps_font_ttfs.matched == 0
+
+    - name: Remove incomplete JetBrainsMono directory if present
+      ansible.builtin.file:
+        path: "{{ desktop_apps_font_version_dir }}"
+        state: absent
+
+    - name: Move validated JetBrainsMono font release into place
+      ansible.builtin.command:
+        argv:
+          - mv
+          - -T
+          - "{{ desktop_apps_font_tmpdir.path }}/extracted"
+          - "{{ desktop_apps_font_version_dir }}"
+      changed_when: true
+      notify: Refresh user font cache
+  always:
+    - name: Remove temporary JetBrainsMono workspace
+      ansible.builtin.file:
+        path: "{{ desktop_apps_font_tmpdir.path }}"
+        state: absent
+      when: desktop_apps_font_tmpdir.path is defined
+
+- name: Report JetBrainsMono Nerd Font drift in check mode
+  ansible.builtin.debug:
+    msg: "Would download and install JetBrainsMono Nerd Font {{ pinned_downloads.font.version }}"
+  changed_when: true
+  when:
+    - ansible_check_mode
+    - >-
+      not desktop_apps_font_stat.stat.exists
+      or (desktop_apps_font_existing_ttfs.matched | default(0)) == 0
+
+- name: Link active JetBrainsMono font directory
+  ansible.builtin.file:
+    src: "{{ desktop_apps_font_version_dir }}"
+    dest: "{{ workstation_home }}/.local/share/fonts/JetBrainsMono"
+    state: link
+    force: true
+  when: not ansible_check_mode or desktop_apps_font_stat.stat.exists
+  notify: Refresh user font cache
+
+- name: Prune superseded JetBrainsMono font versions
+  ansible.builtin.import_role:
+    name: prune_versions
+  vars:
+    prune_versions_dir: "{{ desktop_apps_font_versions_dir }}"
+    prune_versions_keep: "{{ pinned_downloads.font.version }}"

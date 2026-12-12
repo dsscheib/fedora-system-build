@@ -1,0 +1,32 @@
+---
+- name: Download verified RPM signing key for {{ vendor_id }}
+  ansible.builtin.get_url:
+    url: "{{ vendor_key.url }}"
+    dest: "{{ vendor_key_path }}"
+    checksum: "sha256:{{ vendor_key.sha256 }}"
+    mode: "0644"
+  become: true
+
+- name: Import only the approved RPM key for {{ vendor_id }}
+  ansible.builtin.rpm_key:
+    key: "{{ vendor_key_path }}"
+    fingerprint: "{{ vendor_key.fingerprint | default(omit) }}"
+    state: present
+  become: true
+
+- name: Configure exact package allowlist for {{ vendor_id }}
+  ansible.builtin.copy:
+    dest: "/etc/yum.repos.d/{{ vendor_id }}.repo"
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      [{{ vendor_id }}]
+      name={{ vendor_id }} (fedora-system-build)
+      baseurl={{ vendor.url }}
+      enabled=1
+      gpgcheck=1
+      gpgkey=file://{{ vendor_key_path }}
+      includepkgs={{ vendor.packages | join(',') }}
+      skip_if_unavailable=False
+  become: true

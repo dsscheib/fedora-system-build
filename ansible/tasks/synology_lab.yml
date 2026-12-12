@@ -1,0 +1,22 @@
+---
+- name: Stage Synology Drive for disposable Fedora launch and sync testing
+  vars:
+    synology_lab_root: "{{ workstation_home }}/Applications/.synology-drive-lab-{{ pinned_downloads.synology.version }}"
+  block:
+    - name: Report lab destination
+      ansible.builtin.debug:
+        msg: >-
+          Lab only. Staged data lives at {{ synology_lab_root }}. This does not register a launcher,
+          autostart, or file-manager integration. Follow docs/OPEN_WORK.md to reproduce the verified
+          launch layout and check two-way sync from a fresh test profile.
+    - name: Stage the checksummed Synology data archive without Debian scripts
+      ansible.builtin.command:
+        argv:
+          - /usr/bin/python3
+          - "{{ repo_root }}/scripts/vendor_assets.py"
+          - synology
+          - "{{ synology_lab_root }}"
+          - "{{ pinned_downloads.synology.sha256 }}"
+          - --url
+          - "{{ pinned_downloads.synology.url }}"
+        creates: "{{ synology_lab_root }}/run-fedora-lab"
